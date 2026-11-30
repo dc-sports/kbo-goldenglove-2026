@@ -19,7 +19,8 @@ button:focus-visible{outline:2px solid var(--gold);outline-offset:1px;border-rad
 /* 상단 */
 .top{background:linear-gradient(115deg,var(--navy-d),var(--navy) 60%,#3b4890);color:#fff;padding:12px 16px 0;flex:none}
 .t1{display:flex;align-items:center;gap:10px}
-.t1 h1{font-size:19px;letter-spacing:-.4px;font-weight:900;white-space:nowrap}
+.t1 h1{font-size:19px;letter-spacing:-.4px;font-weight:900;white-space:nowrap;display:flex;align-items:center;gap:8px}
+.t1 h1 img{width:30px;height:30px}
 .t1 h1 em{font-style:normal;color:var(--gold)}
 .t1 .sp{flex:1}
 .stat{display:flex;gap:12px;font-size:12px;color:#c9cff0;font-weight:700;white-space:nowrap}
@@ -172,7 +173,7 @@ td.nm .q{font-size:11px;color:var(--mute);font-weight:700}
 
 @media (max-width:640px){
  .top{padding:10px 12px 0}
- .t1 h1{font-size:16px}
+ .t1 h1{font-size:16px;gap:6px}.t1 h1 img{width:24px;height:24px}
  .stat{display:none}
  .next{font-size:12.5px;margin-top:8px}.next .m b{font-size:14px}
  .tab{font-size:13px;padding:8px 2px 9px}.tab small{display:none}
@@ -253,13 +254,25 @@ td.nm .q{font-size:11px;color:var(--mute);font-weight:700}
 .ops .bt{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
 .ops .bt button{border:1px solid var(--navy);background:var(--navy);color:#fff;border-radius:999px;padding:4px 12px;font-size:12px;font-weight:800}
 @media (max-width:640px){.slot{min-width:70px;padding:3px 3px 4px}.slot .nm{font-size:12px}.pkr .st3{gap:6px}.pkr .st3 span{min-width:30px}.lineup-done ol{grid-template-columns:1fr 1fr}}
+
+/* 갤러리 밖 차단 화면 */
+.gate{display:none;height:100%;min-height:300px;align-items:center;justify-content:center;padding:20px;background:var(--bg)}
+.blocked .app{display:none}
+.blocked .gate{display:flex}
+.gate .in{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:26px 22px;max-width:420px;width:100%;text-align:center;display:flex;flex-direction:column;align-items:center;gap:8px}
+.gate img{width:64px;height:64px}
+.gate b{font-size:17px;letter-spacing:-.3px}
+.gate p{font-size:13.5px;color:var(--sub)}
+.gate a{margin-top:8px;display:inline-block;background:var(--navy);color:#fff;text-decoration:none;font-weight:800;font-size:14px;padding:9px 18px;border-radius:999px}
+.gate a[href=""]{display:none}
 </style>
 </head>
 <body>
+<div class="gate"><div class="in"><img class="mimg" alt=""><b>이 정보는 디시인사이드 갤러리에서만 볼 수 있어요</b><p>2026 골든글러브 후보 정리와 예측은 갤러리 게시물에서 볼 수 있어요.</p><a id="gateLink" href="" target="_blank" rel="noopener">갤러리에서 보기</a></div></div>
 <div class="app">
  <div class="top">
   <div class="t1">
-   <h1>2026 <em>골든글러브</em> 후보</h1>
+   <h1><img class="mimg" alt="">2026 <em>골든글러브</em> 후보</h1>
    <span class="sp"></span>
    <div class="stat"><span>후보 <b>79</b></span><span>수상 <b>10</b></span><span>타이틀 홀더 <b>12</b></span></div>
   </div>
@@ -272,6 +285,27 @@ td.nm .q{font-size:11px;color:var(--mute);font-weight:700}
 </div>
 
 <script>
+/* 디시인사이드 게시글 iframe 안에서만 표시. 그 외(주소 직접 접속, 다른 사이트 iframe)는 갤러리 안내 화면 */
+/* 갤러리 안내 화면의 '갤러리에서 보기' 버튼 주소 (비워 두면 버튼 숨김) */
+const GATE_URL="";
+(function(){
+ var OK=/(^|\.)dcinside\.com$/i;
+ function host(u){try{return new URL(u).hostname}catch(e){return ''}}
+ var local=location.protocol==='file:'||/^(localhost|127\.0\.0\.1)$/.test(location.hostname);
+ var ops=/[?&]ops\b/.test(location.search);
+ var ok=false;
+ if(local||ops)ok=true;
+ else{var framed=false;try{framed=window.top!==window.self}catch(e){framed=true}
+  if(framed){var ao=location.ancestorOrigins;
+   if(ao&&ao.length){ok=true;for(var i=0;i<ao.length;i++){if(!OK.test(host(ao[i])))ok=false}}
+   else ok=OK.test(host(document.referrer))}}
+ window.__DC_OK=ok;
+ if(!ok)document.documentElement.classList.add('blocked');
+})();
+const MANDU="data:image/webp;base64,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";
+document.querySelectorAll("img.mimg").forEach(i=>i.src=MANDU);
+document.getElementById("gateLink").setAttribute("href",GATE_URL);
+
 /*GG-DATA-START*/
 const TEAM = {KT:"#1b1b1b","삼성":"#074ca1",LG:"#c30452","두산":"#131230",SSG:"#ce0e2d",NC:"#315288","한화":"#fc4e00","롯데":"#041e42",KIA:"#ea0029","키움":"#820024"};
 const TEAMS = Object.keys(TEAM);
@@ -654,7 +688,7 @@ function opsPanel(){
 function opsWin(){const W={};["P","C","1B","2B","3B","SS","DH"].forEach(k=>{if(pick[k])W[k]=pick[k]});W.OF=["OF0","OF1","OF2"].map(s=>pick[s]).filter(Boolean);
  $("#opsOut").value="const WINNERS = "+JSON.stringify(W)+";"}
 
-go("HOME");
+if(window.__DC_OK)go("HOME");
 </script>
 </body>
 </html>
