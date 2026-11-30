@@ -233,18 +233,18 @@ td.nm .q{font-size:11px;color:var(--mute);font-weight:700}
 .pkr.me .nm b:after{content:" ✓";color:var(--gold-ink)}
 .pkr.used{opacity:.45}
 .grp{font-size:11px;font-weight:800;color:var(--mute);padding:7px 12px 4px;background:var(--soft);border-bottom:1px solid var(--line)}
-.done{border:1.5px solid var(--gold);background:#fffaf0;border-radius:10px;padding:12px 13px}
-.done h4{font-size:15px;margin-bottom:6px}
-.done ol{list-style:none;display:grid;grid-template-columns:repeat(2,1fr);gap:3px 12px;font-size:13.5px;margin-bottom:10px}
-.done li{display:flex;align-items:center;gap:5px}
-.done li small{width:30px;flex:none;color:var(--mute);font-weight:800;font-size:11.5px}
-.done textarea{width:100%;height:62px;font:12.5px/1.5 var(--f);border:1px solid var(--line);border-radius:8px;padding:7px 9px;background:#fff;color:var(--ink);resize:none}
-.done .bt{display:flex;gap:6px;margin-top:8px}
+.lineup-done{border:1.5px solid var(--gold);background:#fffaf0;border-radius:10px;padding:12px 13px}
+.lineup-done h4{font-size:15px;margin-bottom:6px}
+.lineup-done ol{list-style:none;display:grid;grid-template-columns:repeat(2,1fr);gap:3px 12px;font-size:13.5px;margin-bottom:10px}
+.lineup-done li{display:flex;align-items:center;gap:5px}
+.lineup-done li small{width:30px;flex:none;color:var(--mute);font-weight:800;font-size:11.5px}
+.lineup-done textarea{width:100%;height:62px;font:12.5px/1.5 var(--f);border:1px solid var(--line);border-radius:8px;padding:7px 9px;background:#fff;color:var(--ink);resize:none}
+.lineup-done .bt{display:flex;gap:6px;margin-top:8px}
 .btn{flex:1;border-radius:9px;padding:9px;font-weight:900;font-size:13.5px;background:var(--navy);color:#fff;text-align:center}
 .btn.g{background:var(--gold);color:#3b2a00}
 .btn.w{background:#fff;color:var(--sub);border:1px solid var(--line);flex:none;padding:9px 12px}
-.done .nt{font-size:12px;color:var(--sub);margin-top:8px;line-height:1.5}
-.done .nt b{color:var(--navy)}
+.lineup-done .nt{font-size:12px;color:var(--sub);margin-top:8px;line-height:1.5}
+.lineup-done .nt b{color:var(--navy)}
 .score{display:flex;align-items:center;gap:10px;background:var(--navy);color:#fff;border-radius:10px;padding:10px 13px;margin-bottom:8px}
 .score b{font-size:22px;color:var(--gold)}
 .ops{background:#fff;border:1px dashed var(--navy);border-radius:10px;padding:12px;margin-bottom:12px;font-size:12.5px}
@@ -252,7 +252,7 @@ td.nm .q{font-size:11px;color:var(--mute);font-weight:700}
 .ops textarea{width:100%;height:110px;font:11.5px/1.45 ui-monospace,Menlo,Consolas,monospace;border:1px solid var(--line);border-radius:8px;padding:7px;margin-top:8px;background:var(--soft)}
 .ops .bt{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
 .ops .bt button{border:1px solid var(--navy);background:var(--navy);color:#fff;border-radius:999px;padding:4px 12px;font-size:12px;font-weight:800}
-@media (max-width:640px){.slot{min-width:70px;padding:3px 3px 4px}.slot .nm{font-size:12px}.pkr .st3{gap:6px}.pkr .st3 span{min-width:30px}.done ol{grid-template-columns:1fr 1fr}}
+@media (max-width:640px){.slot{min-width:70px;padding:3px 3px 4px}.slot .nm{font-size:12px}.pkr .st3{gap:6px}.pkr .st3 span{min-width:30px}.lineup-done ol{grid-template-columns:1fr 1fr}}
 </style>
 </head>
 <body>
@@ -620,7 +620,7 @@ function lineText(){
 }
 function doneCard(){
  const li=["P","C","1B","2B","3B","SS","OF0","OF1","OF2","DH"].map(id=>{const k=slotPos(id),o=find(k,pick[id]);return `<li><small>${SHORTP[k]}</small>${emb(o.tm)}<b>${o.n}</b></li>`}).join("");
- return `<div class="done"><h4>예측 라인업 완성!</h4><ol>${li}</ol>
+ return `<div class="lineup-done"><h4>예측 라인업 완성!</h4><ol>${li}</ol>
  <textarea id="ltxt" readonly>${esc(lineText())}</textarea>
  <div class="bt"><button class="btn g" id="cpy">댓글용 텍스트 복사</button><button class="btn w" id="edit">수정</button></div>
  <div class="nt">복사한 라인업을 <b>이 게시물 댓글</b>에 남겨 주세요. 12/8 발표 후 <b>이 게시물</b>에서 내 예측 적중 개수를 확인할 수 있어요.</div></div>`;
