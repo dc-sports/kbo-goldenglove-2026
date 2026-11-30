@@ -184,7 +184,8 @@ td.nm .q{font-size:11px;color:var(--mute);font-weight:700}
  td.nm .tt{display:none}
  .xs{display:none}
  table{font-size:13px}td,th{padding:8px 5px}
- .ft .asof{display:none}
+ .ft span.asof{display:none}
+ .ft a.asof .l{display:none}.ft a.asof .s{display:inline}
  .chip .l,.seg .l{display:none}.chip .s{display:inline}
  .cmp td.k,.cmp th.k{width:50px;padding-left:8px}
 }
@@ -271,7 +272,9 @@ td.nm .q{font-size:11px;color:var(--mute);font-weight:700}
 .reclink b{color:var(--navy)}
 .reclink:hover{border-color:var(--navy)}
 .reclink i{margin-left:auto;font-style:normal;font-weight:900;color:var(--navy)}
-.ft a.asof{color:var(--navy);font-weight:800;text-decoration:none}
+.ft a.asof{color:var(--navy);font-weight:800;text-decoration:none;white-space:nowrap}
+.ft a.asof .s{display:none}
+@media (max-width:640px){.ft a.asof .l{display:none}.ft a.asof .s{display:inline}}
 </style>
 </head>
 <body>
@@ -313,15 +316,15 @@ const MANDU="data:image/webp;base64,UklGRs4MAABXRUJQVlA4WAoAAAAwAAAAfwAAfwAASUND
 document.querySelectorAll("img.mimg").forEach(i=>i.src=MANDU);
 document.getElementById("gateLink").setAttribute("href",GATE_URL);
 /* 차단 화면 버튼: iframe 주소의 ?g=갤러리ID&no=글번호 (마이너 갤러리는 &t=m) 로 연결 */
-(function(){try{var q=new URLSearchParams(location.search),g=q.get('g')||'',n=q.get('no')||'',a=document.getElementById('gateLink');
+(function(){try{var q=new URLSearchParams(location.search.replace(/&(amp;)+/g,'&')),g=q.get('g')||'',n=q.get('no')||'',a=document.getElementById('gateLink');
  if(!a||!/^[A-Za-z0-9_]{1,40}$/.test(g))return;
  var b='https://gall.dcinside.com/'+(q.get('t')==='m'?'mgallery/':'')+'board/';
  if(/^\d{1,12}$/.test(n)){a.href=b+'view/?id='+g+'&no='+n;a.textContent='게시글에서 보기'}else a.href=b+'lists/?id='+g}catch(e){}})();
 /* 기록실 게시글 링크: iframe 주소에 &r=기록실 글번호 (같은 갤러리 기준, 다른 갤러리면 &rg=갤러리ID, 마이너면 &rt=m) */
-const REC_URL=(function(){try{var q=new URLSearchParams(location.search),r=q.get('r')||'',g=q.get('rg')||q.get('g')||'',t=q.get('rg')?q.get('rt'):(q.get('rt')||q.get('t'));
+const REC_URL=(function(){try{var q=new URLSearchParams(location.search.replace(/&(amp;)+/g,'&')),r=q.get('r')||'',g=q.get('rg')||q.get('g')||'',t=q.get('rg')?q.get('rt'):(q.get('rt')||q.get('t'));
  if(!/^\d{1,12}$/.test(r)||!/^[A-Za-z0-9_]{1,40}$/.test(g))return '';
  return 'https://gall.dcinside.com/'+(t==='m'?'mgallery/':'')+'board/view/?id='+g+'&no='+r}catch(e){return ''}})();
-if(REC_URL){const f=document.getElementById('ftR');if(f){const a=document.createElement('a');a.className='asof';a.id='ftR';a.href=REC_URL;a.target='_blank';a.rel='noopener';a.textContent='선수 기록실 2026 ›';f.replaceWith(a)}}
+if(REC_URL){const f=document.getElementById('ftR');if(f){const a=document.createElement('a');a.className='asof';a.id='ftR';a.href=REC_URL;a.target='_blank';a.rel='noopener';a.innerHTML='<span class="l">선수 기록실 2026 ›</span><span class="s">기록실 ›</span>';f.replaceWith(a)}}
 
 /*GG-DATA-START*/
 const TEAM = {KT:"#1b1b1b","삼성":"#074ca1",LG:"#c30452","두산":"#131230",SSG:"#ce0e2d",NC:"#315288","한화":"#fc4e00","롯데":"#041e42",KIA:"#ea0029","키움":"#820024"};
@@ -558,6 +561,7 @@ function renderHome(){
  <div class="kings">${kings}</div>
  <div class="h3"><b>구단별 후보 수</b><span>LG·삼성·KT 10명 최다</span></div>
  <div class="card tbars">${bars}</div>
+ ${REC_URL?`<a class="reclink" href="${REC_URL}" target="_blank" rel="noopener"><span>자세한 선수 기록은 <b>KBO 선수 기록실 2026</b>에서 확인해 주세요</span><i>›</i></a>`:""}
  <button class="vote" data-go="PICK" style="width:100%">누가 황금장갑을 낄까? <span>내 예측 라인업 만들기 ›</span><small>10명을 골라 댓글로 남기고, 발표 후 적중 개수를 확인해 보세요</small></button>
  </div>`;
 }
