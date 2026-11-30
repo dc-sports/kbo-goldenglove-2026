@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>2026 골든글러브 후보</title>
+<style>
+/* 갤러리 게시글 iframe 전용: 프레임 높이 안에서만 스크롤, 외부 링크·고정 헤더·모달 없음 */
+:root{--navy:#29367c;--navy-d:#1c2560;--gold:#f2b632;--gold-bg:#fff4d9;--gold-ink:#8a5a00;--ink:#1d2133;--sub:#555c76;--mute:#7c839d;--line:#e3e6ef;--bg:#f5f6fa;--card:#fff;--soft:#f8f9fc;--ac:#2f6fd6;--acbg:#eaf1fe;
+--f:"Pretendard","Noto Sans KR","Malgun Gothic","Apple SD Gothic Neo",system-ui,sans-serif;color-scheme:light}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{font-family:var(--f);background:var(--card);color:var(--ink);font-size:14px;line-height:1.5;-webkit-font-smoothing:antialiased;overflow:hidden;word-break:keep-all}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+button:focus-visible{outline:2px solid var(--gold);outline-offset:1px;border-radius:6px}
+.app{height:100%;min-height:460px;display:flex;flex-direction:column;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--bg)}
+
+/* 상단 */
+.top{background:linear-gradient(115deg,var(--navy-d),var(--navy) 60%,#3b4890);color:#fff;padding:12px 16px 0;flex:none}
+.t1{display:flex;align-items:center;gap:10px}
+.t1 h1{font-size:19px;letter-spacing:-.4px;font-weight:900;white-space:nowrap}
+.t1 h1 em{font-style:normal;color:var(--gold)}
+.t1 .sp{flex:1}
+.stat{display:flex;gap:12px;font-size:12px;color:#c9cff0;font-weight:700;white-space:nowrap}
+.stat b{color:#fff;font-size:14px;font-variant-numeric:tabular-nums}
+.next{margin-top:9px;display:flex;align-items:center;gap:8px;background:rgba(0,0,0,.18);border-radius:9px;padding:7px 10px;font-size:13px}
+.next .k{flex:none;font-size:11px;font-weight:900;letter-spacing:.5px;color:var(--ink);background:var(--gold);padding:1px 7px;border-radius:5px}
+.next .m{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:700}
+.next .m b{font-size:15px;font-weight:900}
+.next .cd{margin-left:auto;flex:none;font-weight:900;color:var(--gold);font-variant-numeric:tabular-nums}
+.tabs{display:flex;gap:2px;margin-top:10px}
+.tab{flex:1;padding:9px 4px 10px;font-weight:800;font-size:14px;color:#c3c9ee;border-radius:9px 9px 0 0;white-space:nowrap}
+.tab small{font-size:11.5px;font-weight:700;opacity:.75;margin-left:3px;font-variant-numeric:tabular-nums}
+.tab[aria-selected="true"]{background:var(--bg);color:var(--navy)}
+
+/* 본문 스크롤 영역 */
+.panel{flex:1;overflow-y:auto;overflow-x:hidden;position:relative;-webkit-overflow-scrolling:touch}
+.pin{padding:12px 14px 18px}
+.subbar{position:sticky;top:0;z-index:5;background:var(--bg);padding:10px 14px 8px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:6px}
+.chips{display:flex;gap:5px;overflow-x:auto;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;display:inline-flex;align-items:center;gap:5px;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:4px 11px;font-size:12.5px;font-weight:800;color:var(--sub)}
+.chip small{font-weight:700;opacity:.75}
+.chip[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:#fff}
+.subbar .chips{flex:1;min-width:0}
+.subbar .r{margin-left:auto;display:flex;gap:4px;flex:none}
+.chip .s{display:none}
+.seg{border:1px solid var(--line);background:var(--card);border-radius:7px;padding:3px 9px;font-size:12px;font-weight:800;color:var(--sub)}
+.seg[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+
+.h3{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin:16px 0 7px}
+.h3:first-child{margin-top:0}
+.h3 b{font-size:15px;letter-spacing:-.2px}
+.h3 span{font-size:11.5px;color:var(--mute);font-weight:700}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px}
+
+/* 한눈에 */
+.lead{background:var(--card);border:1px solid #efd9a0;border-left:4px solid var(--gold);border-radius:10px;padding:10px 13px;font-size:13.5px;color:var(--sub);line-height:1.55}
+.lead b{color:var(--ink)}
+.steps{display:flex;margin-top:8px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 6px}
+.st{flex:1;text-align:center;position:relative;font-size:11.5px;color:var(--mute);font-weight:700;line-height:1.35}
+.st:not(:last-child):after{content:"";position:absolute;top:7px;left:calc(50% + 11px);right:calc(-50% + 11px);height:2px;background:var(--line)}
+.st.done:not(:last-child):after{background:var(--navy)}
+.st i{display:block;width:16px;height:16px;border-radius:50%;margin:0 auto 4px;background:#e9ecf4;border:2px solid #d6dbe8}
+.st.done i{background:var(--navy);border-color:var(--navy)}
+.st.nx i{background:var(--gold);border-color:var(--gold);box-shadow:0 0 0 4px rgba(242,182,50,.25)}
+.st b{display:block;color:var(--ink);font-size:12.5px}
+.st.nx b{color:var(--gold-ink)}
+.pgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.pc{text-align:left;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.pc:hover{border-color:var(--navy)}
+.pc .ph{display:flex;align-items:baseline;gap:6px}
+.pc .ph b{font-size:15.5px}
+.pc .ph small{font-size:11.5px;color:var(--mute);font-weight:700}
+.pc .ph .go{margin-left:auto;font-size:11.5px;color:var(--ac);font-weight:800}
+.pc ul{list-style:none;margin-top:6px;display:flex;flex-direction:column;gap:4px}
+.pc li{display:flex;align-items:center;gap:6px;font-size:13.5px}
+.pc li .n{font-weight:800}
+.pc li .v{margin-left:auto;font-size:12.5px;color:var(--sub);font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.kings{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.kg{background:var(--card);border:1px solid var(--line);border-radius:9px;padding:7px 9px;text-align:left;min-width:0}
+.kg:hover{border-color:var(--navy)}
+.kg small{display:block;font-size:11px;font-weight:800;color:var(--gold-ink)}
+.kg b{display:flex;align-items:center;gap:4px;font-size:13px;white-space:nowrap;overflow:hidden}
+.kg em{font-style:normal;font-weight:900;font-size:15px;font-variant-numeric:tabular-nums}
+.tbars{padding:10px 12px;display:flex;flex-direction:column;gap:6px}
+.tbr{display:flex;align-items:center;gap:8px;font-size:12.5px;font-weight:700}
+.tbr .tn{width:62px;display:flex;align-items:center;gap:5px;flex:none}
+.tbr .bar{flex:1;height:9px;background:#eef0f6;border-radius:5px;overflow:hidden}
+.tbr .bar i{display:block;height:100%;border-radius:5px;background:var(--navy)}
+.tbr .c{width:34px;text-align:right;font-variant-numeric:tabular-nums}
+.tbr .ap{width:56px;font-size:11px;color:var(--gold-ink);font-weight:800}
+.vote{margin-top:14px;background:var(--navy);color:#fff;border-radius:10px;padding:12px 14px;text-align:center;font-weight:800;font-size:14px}
+.vote span{color:var(--gold)}
+.vote small{display:block;font-weight:600;font-size:12px;color:#cfd5f2;margin-top:2px}
+
+/* 포지션 */
+.ptitle{display:flex;align-items:baseline;gap:8px}
+.ptitle b{font-size:18px;letter-spacing:-.4px}
+.ptitle span{font-size:12px;color:var(--mute);font-weight:700}
+.crit{font-size:12px;color:var(--sub);margin-top:2px}
+.pts{margin-top:8px;padding:10px 13px;list-style:none;display:flex;flex-direction:column;gap:6px}
+.pts li{font-size:13.5px;line-height:1.55;padding-left:12px;position:relative;color:#2b3150}
+.pts li:before{content:"";position:absolute;left:0;top:8px;width:5px;height:5px;border-radius:50%;background:var(--gold)}
+.pts li b{color:var(--navy)}
+.feats{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:7px}
+.fc{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:9px 10px;text-align:left}
+.fc:hover{border-color:var(--navy)}
+.fc .t{display:flex;align-items:center;gap:6px;font-size:16px;font-weight:900}
+.fc .bd{display:flex;flex-wrap:wrap;gap:3px;min-height:19px;margin:4px 0 6px}
+.fc .ks{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);padding-top:6px;text-align:center}
+.fc .ks small{display:block;font-size:10.5px;color:var(--mute);font-weight:800}
+.fc .ks b{font-size:15px;font-weight:900;font-variant-numeric:tabular-nums}
+.fc .ks b.best{color:var(--gold-ink)}
+
+.tw{background:var(--card);border:1px solid var(--line);border-radius:10px;overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13.5px;white-space:nowrap}
+th{background:var(--soft);color:#4a5170;font-size:11.5px;font-weight:800;padding:8px 7px;text-align:right;border-bottom:1px solid var(--line);cursor:pointer;user-select:none}
+th.l,td.l{text-align:left}
+th.on{color:var(--navy);background:#eef1fb}
+th.on:after{content:" ▼";font-size:8px}th.on.asc:after{content:" ▲"}
+td{padding:8px 7px;border-bottom:1px solid var(--line);text-align:right;font-variant-numeric:tabular-nums}
+tr:last-child td{border-bottom:0}
+tbody tr{cursor:pointer}
+tbody tr:nth-child(even) td{background:#fbfcfe}
+tbody tr.sel td{background:var(--acbg)}
+td.best{color:var(--gold-ink);font-weight:900;background:var(--gold-bg)!important}
+td.rk{color:var(--mute);font-weight:800;width:24px;text-align:center;padding:8px 0 8px 4px}
+td.nm{white-space:normal;min-width:112px}
+td.nm .r1{display:flex;align-items:center;gap:6px}
+td.nm b{font-size:14.5px}
+td.nm .tt{font-size:11.5px;color:var(--sub);font-weight:700}
+td.nm .bds{display:flex;flex-wrap:wrap;gap:3px;margin-top:3px}
+td.nm .bds:empty{display:none}
+td.nm .q{font-size:11px;color:var(--mute);font-weight:700}
+.ck{width:18px;height:18px;border-radius:5px;border:1.5px solid #c5cbe0;display:inline-flex;align-items:center;justify-content:center;flex:none;background:#fff}
+.ck.on{background:var(--ac);border-color:var(--ac)}
+.ck.on:after{content:"";width:8px;height:4px;border:2px solid #fff;border-top:0;border-right:0;transform:rotate(-45deg) translate(1px,-1px)}
+.hint{font-size:11.5px;color:var(--mute);margin-top:6px}
+
+/* 비교 (본문 안에 펼침, 모달 없음) */
+.cmpbox{background:var(--card);border:1.5px solid var(--ac);border-radius:10px;overflow:hidden}
+.cmpbox .hd{display:flex;align-items:center;gap:8px;background:var(--acbg);padding:8px 12px;font-size:13px;font-weight:800;color:var(--navy)}
+.cmpbox .hd button{margin-left:auto;font-size:12px;font-weight:800;color:var(--sub);border:1px solid var(--line);background:#fff;border-radius:999px;padding:2px 10px}
+.cmpbox .em{padding:12px;font-size:13px;color:var(--sub);text-align:center}
+.cmp{font-size:13.5px;table-layout:fixed;width:100%}
+.cmp th{cursor:default;background:#fff;font-size:13.5px;color:var(--ink);padding:9px 6px;text-align:center}
+.cmp th .emb{display:block;margin:0 auto 2px;height:20px}
+.cmp td{text-align:center;padding:7px 6px}
+.cmp td.k,.cmp th.k{text-align:left;color:var(--sub);font-weight:800;font-size:12px;width:64px;padding-left:12px}
+.cmp td.win{color:var(--gold-ink);font-weight:900}
+.cmp td.win:before{content:"▲";font-size:8px;margin-right:2px}
+.cmp .bar{height:4px;border-radius:2px;background:#eef0f6;margin:3px auto 0;max-width:100px;overflow:hidden}
+.cmp .bar i{display:block;height:100%;background:#a9bde6}
+.cmp td.win .bar i{background:var(--gold)}
+
+.emb{height:17px;width:auto;flex:none;object-fit:contain;vertical-align:middle}
+.bdg{display:inline-flex;align-items:center;font-size:10.5px;font-weight:800;padding:0 5px;border-radius:5px;white-space:nowrap;line-height:1.6}
+.b-t{background:var(--gold-bg);color:var(--gold-ink);border:1px solid #f0d48a}
+.b-d{background:#e9f1ff;color:#2457b3;border:1px solid #c9dafb}
+.b-m{background:var(--navy);color:var(--gold)}
+.b-r{background:#e8f7ee;color:#1d7a46;border:1px solid #bfe6cf}
+
+/* 하단 고정 안내 */
+.ft{flex:none;background:var(--card);border-top:1px solid var(--line);padding:8px 14px;font-size:12px;color:var(--sub);display:flex;align-items:center;gap:10px}
+.ft .msg{min-width:0}
+.ft .msg b{color:var(--navy)}
+.ft .asof{margin-left:auto;flex:none;font-variant-numeric:tabular-nums}
+.toast{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);background:var(--ink);color:#fff;font-size:12.5px;font-weight:700;padding:7px 13px;border-radius:8px;opacity:0;transition:.2s;pointer-events:none;white-space:nowrap;z-index:9}
+.toast.on{opacity:1}
+
+@media (max-width:640px){
+ .top{padding:10px 12px 0}
+ .t1 h1{font-size:16px}
+ .stat{display:none}
+ .next{font-size:12.5px;margin-top:8px}.next .m b{font-size:14px}
+ .tab{font-size:13px;padding:8px 2px 9px}.tab small{display:none}
+ .pin{padding:10px 10px 16px}.subbar{padding:8px 10px 7px}
+ .pgrid{grid-template-columns:1fr}
+ .kings{grid-template-columns:repeat(2,1fr)}
+ .feats{grid-template-columns:repeat(2,1fr)}
+ td.nm .tt{display:none}
+ .xs{display:none}
+ table{font-size:13px}td,th{padding:8px 5px}
+ .ft .asof{display:none}
+ .chip .l,.seg .l{display:none}.chip .s{display:inline}
+ .cmp td.k,.cmp th.k{width:50px;padding-left:8px}
+}
+
+/* 예측 라인업 */
+.tab.pk{color:var(--gold)}
+.tab.pk[aria-selected="true"]{color:var(--navy)}
+.tab.pk:before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--gold);margin-right:5px;vertical-align:2px}
+.pkwrap{display:grid;grid-template-columns:1fr;gap:12px}
+@media (min-width:720px){.pkwrap{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);align-items:start}.pkwrap .side{position:sticky;top:0}}
+.prog{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.prog b{font-size:15px}
+.prog .pb{flex:1;height:7px;border-radius:4px;background:#e3e6ef;overflow:hidden}
+.prog .pb i{display:block;height:100%;background:var(--gold);border-radius:4px;transition:width .25s}
+.prog span{font-size:12.5px;font-weight:800;color:var(--sub);font-variant-numeric:tabular-nums}
+.prog .rs{font-size:11.5px;color:var(--mute);font-weight:700;border:1px solid var(--line);background:#fff;border-radius:999px;padding:2px 9px}
+.field{position:relative;width:100%;aspect-ratio:100/86;border-radius:12px;overflow:hidden;background:#2c6a4c}
+.field svg{position:absolute;inset:0;width:100%;height:100%}
+.slot{position:absolute;transform:translate(-50%,-50%);width:23%;min-width:76px;max-width:118px;background:#fff;border-radius:9px;padding:4px 5px 5px;text-align:center;box-shadow:0 2px 6px rgba(0,0,0,.25);border:2px solid transparent;transition:border-color .15s,transform .15s}
+.slot small{display:block;font-size:10px;font-weight:800;color:var(--mute);line-height:1.2}
+.slot .nm{display:flex;align-items:center;justify-content:center;gap:4px;font-size:13px;font-weight:900;line-height:1.3;white-space:nowrap;overflow:hidden}
+.slot .nm .emb{height:15px}
+.slot.empty{background:rgba(255,255,255,.18);border:1.5px dashed rgba(255,255,255,.75);box-shadow:none}
+.slot.empty small{color:#e8f2ec}
+.slot.empty .nm{color:#fff;font-weight:800;font-size:12px}
+.slot.on{border-color:var(--gold);transform:translate(-50%,-50%) scale(1.06);z-index:2}
+.slot.empty.on{background:rgba(242,182,50,.28);border:2px solid var(--gold)}
+.slot.hit{border-color:#22a061}.slot.miss{opacity:.72}
+.slot .mk{position:absolute;top:-7px;right:-7px;width:18px;height:18px;border-radius:50%;font-size:11px;font-weight:900;color:#fff;display:flex;align-items:center;justify-content:center}
+.slot.hit .mk{background:#22a061}.slot.miss .mk{background:#9aa0b8}
+.dhlbl{position:absolute;right:3%;bottom:3%;font-size:10px;color:#cfe6d9;font-weight:800}
+.picker .ph{display:flex;align-items:baseline;gap:6px;padding:10px 12px;border-bottom:1px solid var(--line)}
+.picker .ph b{font-size:15px}
+.picker .ph span{font-size:12px;color:var(--mute);font-weight:700}
+.picker .lst{max-height:none}
+.pkr{display:flex;align-items:center;gap:8px;width:100%;text-align:left;padding:8px 12px;border-bottom:1px solid var(--line)}
+.pkr:last-child{border-bottom:0}
+.pkr:hover{background:var(--soft)}
+.pkr .nm{min-width:0;flex:1}
+.pkr .nm b{font-size:14.5px}
+.pkr .nm .bds{display:flex;flex-wrap:wrap;gap:3px;margin-top:2px}
+.pkr .st3{display:flex;gap:10px;font-size:12px;color:var(--sub);font-variant-numeric:tabular-nums;flex:none}
+.pkr .st3 span{text-align:center;min-width:34px}
+.pkr .st3 small{display:block;font-size:10px;color:var(--mute);font-weight:800}
+.pkr .st3 b{font-size:13px;color:var(--ink)}
+.pkr.me{background:var(--gold-bg)}
+.pkr.me .nm b:after{content:" ✓";color:var(--gold-ink)}
+.pkr.used{opacity:.45}
+.grp{font-size:11px;font-weight:800;color:var(--mute);padding:7px 12px 4px;background:var(--soft);border-bottom:1px solid var(--line)}
+.done{border:1.5px solid var(--gold);background:#fffaf0;border-radius:10px;padding:12px 13px}
+.done h4{font-size:15px;margin-bottom:6px}
+.done ol{list-style:none;display:grid;grid-template-columns:repeat(2,1fr);gap:3px 12px;font-size:13.5px;margin-bottom:10px}
+.done li{display:flex;align-items:center;gap:5px}
+.done li small{width:30px;flex:none;color:var(--mute);font-weight:800;font-size:11.5px}
+.done textarea{width:100%;height:62px;font:12.5px/1.5 var(--f);border:1px solid var(--line);border-radius:8px;padding:7px 9px;background:#fff;color:var(--ink);resize:none}
+.done .bt{display:flex;gap:6px;margin-top:8px}
+.btn{flex:1;border-radius:9px;padding:9px;font-weight:900;font-size:13.5px;background:var(--navy);color:#fff;text-align:center}
+.btn.g{background:var(--gold);color:#3b2a00}
+.btn.w{background:#fff;color:var(--sub);border:1px solid var(--line);flex:none;padding:9px 12px}
+.done .nt{font-size:12px;color:var(--sub);margin-top:8px;line-height:1.5}
+.done .nt b{color:var(--navy)}
+.score{display:flex;align-items:center;gap:10px;background:var(--navy);color:#fff;border-radius:10px;padding:10px 13px;margin-bottom:8px}
+.score b{font-size:22px;color:var(--gold)}
+.ops{background:#fff;border:1px dashed var(--navy);border-radius:10px;padding:12px;margin-bottom:12px;font-size:12.5px}
+.ops h4{font-size:13.5px;margin-bottom:6px}
+.ops textarea{width:100%;height:110px;font:11.5px/1.45 ui-monospace,Menlo,Consolas,monospace;border:1px solid var(--line);border-radius:8px;padding:7px;margin-top:8px;background:var(--soft)}
+.ops .bt{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
+.ops .bt button{border:1px solid var(--navy);background:var(--navy);color:#fff;border-radius:999px;padding:4px 12px;font-size:12px;font-weight:800}
+@media (max-width:640px){.slot{min-width:70px;padding:3px 3px 4px}.slot .nm{font-size:12px}.pkr .st3{gap:6px}.pkr .st3 span{min-width:30px}.done ol{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<div class="app">
+ <div class="top">
+  <div class="t1">
+   <h1>2026 <em>골든글러브</em> 후보</h1>
+   <span class="sp"></span>
+   <div class="stat"><span>후보 <b>79</b></span><span>수상 <b>10</b></span><span>타이틀 홀더 <b>12</b></span></div>
+  </div>
+  <div class="next"><span class="k">시상식</span><span class="m"><b>12월 8일(화)</b> · 서울 롯데호텔 월드</span><span class="cd" id="dday"></span></div>
+  <div class="tabs" role="tablist" aria-label="보기 선택" id="tabs"></div>
+ </div>
+ <div class="panel" id="panel" role="tabpanel"></div>
+ <div class="ft"><span class="msg">수상자·득표율은 <b>12/8 이 갤러리 게시물</b>에 업데이트돼요</span><span class="asof">정규시즌 최종 기록 기준</span></div>
+ <div class="toast" id="toast"></div>
+</div>
+
+<script>
+/*GG-DATA-START*/
+const TEAM = {KT:"#1b1b1b","삼성":"#074ca1",LG:"#c30452","두산":"#131230",SSG:"#ce0e2d",NC:"#315288","한화":"#fc4e00","롯데":"#041e42",KIA:"#ea0029","키움":"#820024"};
+const TEAMS = Object.keys(TEAM);
+/* 구단 엠블럼 (dc-sports 스토브리그 페이지와 동일 이미지, 64x41 WebP) */
+const EMB = {"KT": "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", "LG": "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", "SSG": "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", "두산": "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", "삼성": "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", "KIA": "UklGRpoGAABXRUJQVlA4WAoAAAAwAAAAPwAAKAAASUNDUMgBAAAAAAHIAAAAAAQwAABtbnRyUkdCIFhZWiAH4AABAAEAAAAAAABhY3NwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAA9tYAAQAAAADTLQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAlkZXNjAAAA8AAAACRyWFlaAAABFAAAABRnWFlaAAABKAAAABRiWFlaAAABPAAAABR3dHB0AAABUAAAABRyVFJDAAABZAAAAChnVFJDAAABZAAAAChiVFJDAAABZAAAAChjcHJ0AAABjAAAADxtbHVjAAAAAAAAAAEAAAAMZW5VUwAAAAgAAAAcAHMAUgBHAEJYWVogAAAAAAAAb6IAADj1AAADkFhZWiAAAAAAAABimQAAt4UAABjaWFlaIAAAAAAAACSgAAAPhAAAts9YWVogAAAAAAAA9tYAAQAAAADTLXBhcmEAAAAAAAQAAAACZmYAAPKnAAANWQAAE9AAAApbAAAAAAAAAABtbHVjAAAAAAAAAAEAAAAMZW5VUwAAACAAAAAcAEcAbwBvAGcAbABlACAASQBuAGMALgAgADIAMAAxADZBTFBI6wIAAA2gRdu2accaH7Ftl23btm3btm3btm3bNuLk2vV0LneePiNiAvj7XTzIIUsGCwAfNHhks8MHDR7ZELP7XYwXw21KrAol1wsCGNf0t2k5gq/s7GGDZrNosn09bFiH8AsGOVllWi3Q4SvRkm9jgq1KRfpheSURLj/G7J5Eq8x/O4DdF8dZ0M+YChPL1UKqP3ZtrquZQROCAPQvN08IsvB5sFU7dzhZmFuyFteW7oOvRHg26JDYm2Q9XFD3l7jm/Tx8nDlTM6y+Oy+fnEV8aOtCUhgovVEUYGc5yPSn9yngN1+GLG6/Df8vPuw95uLj+xQbDz8htgmql1hd+QrEQiFXnfwLUpUXGFxQHjEo5Ai4Pr8btZNgch23x52AMtneA+fjs3UbumCrSQTvKBde62HJU59sAC0bADpZ5XLDmg+rNXGjAK16V0F6+aMC6ZLr+7hzDdPWBVEry86c+sVRHku9kzE7o5xMNjwNPt8PrhT3uMHyVysGeJQn/pNjnhRyapf84YMuTP6KotHxcWfVAOu7h5Y5HJMn9SGO/foqN8XT1DKkh/ag02XKOL82piBHisR0H5jXqWvBO3aTAd3PASZD4byhgSH4ATJS0pM/HH0AyvyGmkyeXaIJoLFDxvhLAF5lihTJlw1r/QgJDA3J4fnhxaNHx66yfXRknSrl0jPsoNyOdHJZ7OyRLV+RIjcng+nhqUt3nMjiJv7HPJwrjwNevRHBUDnX+Gx2+jD9TVkRym/snbPcpHA7JE650evZqOsCzE1Tl6tSt+HYYGD+DaDkGCB15tHKTzVdEHLzovvXk3L0az3WN3EZwKPe4fK527MfDntYHEHft290e/a+sJm9DEiNM13W+M1rwawjCGucdGvvnJ4TsmF+zZde00hsidCX+87qPq3swMtmKi+FI2MQXNY5bGGppfLh78k+3xfN0CTEX7NyU9FGs48bm8DDLmTJ9+2bD3ca7Azz95NFjWOfbAknsRNZ+NzwqUzEwQBWUDgguAEAAHALAJ0BKkAAKQA+jTiVR6UjoiE1WAgAoBGJaALgA+gBHUrrqk+oDbAeYD9Zv8B7QH+A/UDWVfQA8q/9K/hY8k25AIJHWJx/4AG4ZaT/8zOdpik9H7NY3bFUdPK227XjPY2KRwAA/vhGvcQwonVKjWeWtv4lyf9XZRIScv/4oaqeRdFxNKBdyWs12/vkbwTwL6Oeyueq8MHTptt/eCx8TFlTAehb/WoVTzVapsRBVqVflGhVxS0CY2+2xFE7huan7GmjtTIR+cyX899eAsXx/vmY/RvVYqWDdpH2Md/n/YtOrbffD+IhlvVqXy4Iav/8c6Xy1r7BgFS/s8CeHn0EmgX8YESsB2RCXDNGJUz5v3kl1fivVqWByMkKGjARYdC9ru8Dm8Y0ny8LJg3bfSDrGeeVqkezkbUSYm4yubB4g3VjufHA85y6xoJsaOqxLerUzBJhoC4I1hAO5oaS4EgqOMhlJVWah6/AZGpqgik2bILboQ3MiYmQid++0c1Q0bF/ge7XbNpIt8IntCKKS+2i7Z7b/ivhzmL/oBUj6222IWres/oijhtpDVlQqwQKajBJH9XIJ2gAAAAA", "NC": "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", "롯데": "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", "키움": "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", "한화": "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"};
+
+/* 투수: [이름, 풀네임, 팀, G, W, L, SV, HLD, IP, SO, BB, ERA, WHIP] */
+const PIT = [
+["네일","제임스 네일","KIA",31,13,7,0,0,"183",156,38,3.49,1.16],
+["올러","아담 올러","KIA",30,11,10,0,0,"178",180,62,3.13,1.08],
+["고영표","","KT",29,15,7,0,0,"172 2/3",183,22,3.28,1.08],
+["임찬규","","LG",31,15,7,0,0,"169 2/3",102,41,4.46,1.34],
+["잭로그","잭 로그","두산",31,8,7,0,0,"165 1/3",139,30,4.25,1.29],
+["톨허스트","앤더스 톨허스트","LG",30,12,11,0,0,"163 1/3",126,36,4.24,1.26],
+["구창모","","NC",29,12,8,0,0,"163",133,48,4.03,1.33],
+["곽빈","","두산",27,11,7,0,0,"161",197,39,2.24,1.04],
+["로드리게스","엘빈 로드리게스","롯데",29,10,11,0,0,"159 2/3",186,56,4.28,1.33],
+["알칸타라","라울 알칸타라","키움",25,9,9,0,0,"155 2/3",137,19,3.87,1.11],
+["후라도","아리엘 후라도","삼성",24,9,3,0,0,"150",98,31,3.54,1.25],
+["나균안","","롯데",26,6,11,0,0,"149 2/3",128,43,4.27,1.44],
+["박세웅","","롯데",27,3,9,0,0,"147 1/3",127,53,4.64,1.51],
+["비슬리","제레미 비슬리","롯데",27,10,8,0,0,"147",159,44,4.96,1.41],
+["최민석","","두산",27,14,5,0,0,"146 1/3",129,54,3.20,1.35],
+["원태인","","삼성",26,7,9,0,0,"145 1/3",117,34,4.52,1.39],
+["토다","토다 나츠키","NC",29,8,11,0,0,"145",107,52,5.03,1.52],
+["김진욱","","롯데",26,7,9,0,0,"144 1/3",123,51,4.12,1.33],
+["왕옌청","","한화",26,11,6,0,0,"133 2/3",100,58,3.97,1.52],
+["소형준","","KT",23,10,3,0,0,"131 1/3",106,24,3.15,1.20],
+["양현종","","KIA",26,12,6,0,0,"124 2/3",85,58,4.19,1.44],
+["스기모토","스기모토 코우키","KT",73,1,2,0,25,"71 2/3",69,27,5.90,1.60],
+["김재윤","","삼성",64,7,5,35,0,"64 1/3",65,25,3.22,1.07],
+["박영현","","KT",56,7,0,30,0,"61 2/3",65,26,2.48,1.23],
+["손주영","","LG",47,1,2,31,0,"50 1/3",50,32,3.22,1.55]];
+
+/* 타자: [이름, 풀네임, 팀, G, PA, H, 2B, HR, RBI, R, SB, BB, SO, AVG, OBP, SLG, OPS] */
+const BAT = {
+C:[
+["허인서","","한화",130,460,115,17,20,79,59,0,36,129,.283,.349,.472,.821],
+["박동원","","LG",128,420,78,15,14,56,49,1,55,97,.225,.337,.390,.727],
+["김건희","","키움",122,410,99,22,8,50,32,0,31,103,.268,.323,.392,.715],
+["김형준","","NC",130,408,90,15,17,66,44,0,36,132,.251,.328,.440,.768],
+["손성빈","","롯데",129,385,91,21,8,40,42,0,27,67,.267,.330,.405,.735],
+["조형우","","SSG",107,379,91,22,8,40,47,0,27,65,.268,.324,.404,.728],
+["한승택","","KT",128,365,73,11,3,39,40,0,29,83,.234,.302,.298,.600]],
+"1B":[
+["오스틴","오스틴 딘","LG",144,640,180,34,41,127,114,5,81,95,.331,.427,.635,1.062],
+["디아즈","르윈 디아즈","삼성",144,625,165,33,26,129,86,2,73,98,.305,.384,.510,.894],
+["김현수","","KT",142,622,159,32,14,95,69,0,58,70,.286,.357,.420,.777],
+["데이비슨","맷 데이비슨 · 시즌 중 NC→키움","키움",124,523,138,24,28,89,64,1,30,128,.297,.369,.539,.908],
+["김태연","","한화",128,452,104,18,13,44,64,3,40,82,.269,.348,.426,.774]],
+"2B":[
+["박민우","","NC",138,561,155,28,7,72,81,50,64,72,.320,.405,.434,.839],
+["정준재","","SSG",129,549,129,14,1,39,68,19,54,81,.274,.351,.340,.691],
+["류지혁","","삼성",139,531,128,19,5,60,64,29,54,78,.280,.366,.381,.747],
+["김상수","","KT",131,489,115,13,1,41,49,1,55,60,.282,.378,.326,.704],
+["신민재","","LG",138,458,100,6,0,26,55,12,45,61,.251,.330,.276,.606],
+["이도윤","","한화",117,401,96,17,2,38,46,3,21,59,.263,.307,.342,.649]],
+"3B":[
+["김도영","","KIA",135,593,153,29,45,118,120,11,85,103,.308,.413,.647,1.060],
+["노시환","","한화",127,571,143,21,29,96,97,3,51,147,.283,.360,.505,.865],
+["안재석","","두산",110,451,115,29,11,67,55,5,26,70,.278,.324,.438,.762],
+["전병우","","삼성",118,409,81,20,12,54,52,3,43,104,.238,.355,.409,.764],
+["허경민","","KT",109,396,116,20,4,44,64,1,30,34,.330,.397,.420,.817]],
+SS:[
+["박성한","","SSG",144,627,175,31,5,71,96,5,91,84,.330,.429,.425,.854],
+["박찬호","","두산",143,607,152,26,5,54,85,33,55,78,.283,.349,.367,.716],
+["김주원","","NC",131,590,145,22,18,61,85,30,50,79,.280,.361,.427,.788],
+["전민재","","롯데",140,520,131,21,9,70,50,13,34,105,.278,.328,.379,.707],
+["오지환","","LG",126,452,95,16,14,61,53,4,42,93,.242,.322,.395,.717],
+["심우준","","한화",128,447,104,11,7,47,64,23,38,73,.264,.334,.345,.679],
+["권혁빈","","키움",107,326,66,9,0,23,25,0,17,78,.226,.280,.264,.544]],
+OF:[
+["최원준","","KT",140,676,208,41,9,74,125,28,76,86,.356,.434,.485,.919],
+["힐리어드","샘 힐리어드","KT",142,639,171,24,44,139,116,10,65,175,.304,.374,.593,.967],
+["레이예스","빅터 레이예스","롯데",144,636,211,38,18,109,83,1,48,65,.363,.410,.527,.937],
+["박해민","","LG",144,591,143,20,5,57,80,42,53,68,.288,.368,.367,.735],
+["문현빈","","한화",132,589,153,30,15,76,83,11,60,75,.297,.375,.457,.832],
+["김호령","","KIA",141,581,140,27,13,68,74,17,35,156,.267,.312,.400,.712],
+["나성범","","KIA",140,581,154,28,31,97,79,0,58,158,.303,.379,.541,.920],
+["최지훈","","SSG",141,578,130,26,13,64,79,21,46,90,.250,.313,.403,.716],
+["페라자","요나단 페라자","한화",132,558,132,29,20,68,88,10,91,104,.289,.408,.493,.901],
+["박재현","","KIA",132,556,151,22,19,69,81,21,29,108,.293,.332,.470,.802],
+["정수빈","","두산",142,536,118,15,7,52,64,20,53,79,.253,.334,.347,.681],
+["김지찬","","삼성",134,530,141,10,0,38,97,22,59,44,.315,.397,.359,.756],
+["김민석","","두산",135,519,141,22,5,57,61,3,55,85,.310,.391,.404,.795],
+["홍창기","","LG",128,518,99,15,0,33,69,3,78,108,.239,.375,.284,.659],
+["황성빈","","롯데",121,506,133,12,0,38,72,55,31,70,.289,.340,.362,.702],
+["구자욱","","삼성",114,497,156,31,15,102,88,6,66,71,.371,.458,.581,1.039],
+["에레디아","기예르모 에레디아","SSG",115,497,127,25,18,98,56,2,29,78,.283,.338,.468,.806],
+["김성윤","","삼성",125,493,127,20,6,54,80,19,51,49,.300,.375,.399,.774],
+["송찬의","","LG",118,434,104,30,16,73,66,2,31,100,.274,.360,.489,.849],
+["박찬혁","","키움",100,356,72,8,12,45,35,0,35,90,.237,.330,.382,.712],
+["천재환","","NC",111,333,88,16,8,38,58,8,21,60,.300,.356,.451,.807]],
+DH:[
+["최형우","","삼성",137,574,148,25,18,106,61,2,69,108,.301,.387,.462,.849],
+["강백호","","한화",131,570,145,22,34,118,77,0,53,121,.285,.353,.530,.883],
+["김재환","","SSG",131,527,97,9,24,70,52,2,75,155,.217,.334,.404,.738]]};
+
+/* 수상·타이틀 배지 */
+const BADGE = {
+"곽빈":[["t","평균자책점"],["t","탈삼진"],["d","수비상"]],
+"고영표":[["t","다승"]],"임찬규":[["t","다승"]],"김재윤":[["t","세이브"]],"스기모토":[["t","홀드"]],
+"허인서":[["r","신인상"],["d","수비상"]],
+"오스틴":[["d","수비상"]],"정준재":[["d","수비상"]],
+"김도영":[["m","MVP"],["t","홈런"],["t","장타율"],["d","수비상"]],
+"박성한":[["d","수비상"]],
+"구자욱":[["t","타율"],["t","출루율"]],"레이예스":[["t","안타"]],"힐리어드":[["t","타점"]],"최원준":[["t","득점"]],"황성빈":[["t","도루"]],
+"에레디아":[["d","수비상(LF)"]],"박해민":[["d","수비상(CF)"]],"김성윤":[["d","수비상(RF)"]]};
+
+const KINGS = [["타율","구자욱","삼성",".371","OF"],["홈런","김도영","KIA","45","3B"],["타점","힐리어드","KT","139","OF"],["안타","레이예스","롯데","211","OF"],["득점","최원준","KT","125","OF"],["도루","황성빈","롯데","55","OF"],["출루율","구자욱","삼성",".458","OF"],["장타율","김도영","KIA",".647","3B"],["평균자책점","곽빈","두산","2.24","P"],["탈삼진","곽빈","두산","197","P"],["다승","고영표·임찬규","KT·LG","15","P"],["세이브","김재윤","삼성","35","P"]];
+
+const POS = [
+ {k:"P",n:"투수",seat:1,crit:"규정이닝(144) 또는 10승·30세이브·30홀드",
+  feat:["곽빈","고영표","임찬규","최민석"],
+  pts:["<b>곽빈</b> — 평균자책점(2.24)·탈삼진(197) 2관왕에 투수 수비상까지. WHIP 1.04도 후보 중 1위",
+       "<b>고영표·임찬규</b> — 15승 공동 다승왕. 고영표는 볼넷 22개(9이닝당 1.1개)로 제구가 돋보이고 정규시즌 1위 KT의 에이스",
+       "<b>최민석</b> 14승 ERA 3.20, <b>올러</b> ERA 3.13·180K, <b>네일</b> 183이닝(최다) 등 선발 경쟁도 촘촘",
+       "불펜에선 구원왕 <b>김재윤</b>(35세이브), 아시아쿼터 첫 타이틀홀더 <b>스기모토</b>(25홀드)가 후보에"]},
+ {k:"C",n:"포수",seat:1,crit:"포수 수비 720이닝 이상",
+  feat:["허인서","한승택","김형준"],
+  pts:["통산 10회 수상 <b>양의지</b>, <b>강민호</b>가 모두 720이닝 미달로 후보 제외 — 2011년부터 이어진 두 선수의 포수 부문 독식이 끝난다",
+       "<b>허인서</b> — 20홈런 79타점, 도루저지율 32.9%. 신인상과 포수 수비상을 이미 받았다",
+       "<b>한승택</b> — 타율 .234지만 안정된 수비로 정규시즌 1위 KT의 안방을 지켰다",
+       "<b>김형준</b> 17홈런 66타점, 도루저지율 31.9%"]},
+ {k:"1B",n:"1루수",seat:1,crit:"1루수 수비 720이닝 이상",
+  feat:["오스틴","디아즈","데이비슨"],
+  pts:["<b>오스틴</b> — 타율 .331, 41홈런(리그 3위), 127타점, OPS 1.062(규정타석 1위). LG 프랜차이즈 첫 40홈런, 1루수 수비상",
+       "<b>디아즈</b> — 129타점(리그 2위), 26홈런. 2025년 1루수 골든글러브 수상자(득표율 95.9%)",
+       "<b>데이비슨</b> 28홈런 OPS .908 (시즌 중 NC→키움 이적)"]},
+ {k:"2B",n:"2루수",seat:1,crit:"2루수 수비 720이닝 이상",
+  feat:["박민우","정준재","류지혁"],
+  pts:["<b>박민우</b> — 타율 .320, 출루율 .405, 50도루(리그 2위). 2루수 후보 중 공격 지표 대부분 1위",
+       "<b>정준재</b> — 2루수 수비상. 수비상 투표에서 박민우를 26.43점 대 25.83점으로 근소하게 앞섰다",
+       "<b>류지혁</b> 타율 .280, 29도루, 60타점"]},
+ {k:"3B",n:"3루수",seat:1,crit:"3루수 수비 720이닝 이상",
+  feat:["김도영","노시환","허경민"],
+  pts:["<b>김도영</b> — 2026 정규시즌 MVP. 45홈런(구단 단일시즌 최다) 홈런왕, 장타율 .647 1위, 118타점 120득점, 3루수 수비상까지",
+       "<b>노시환</b> 29홈런 96타점, <b>허경민</b> 타율 .330(후보 중 최고)·삼진 34개"]},
+ {k:"SS",n:"유격수",seat:1,crit:"유격수 수비 720이닝 이상",
+  feat:["박성한","박찬호","김주원"],
+  pts:["<b>박성한</b> — 타율 .330(리그 5위), 175안타(4위), 출루율 .429(3위). 유격수 수비상 수상, 생애 첫 골든글러브 도전",
+       "<b>박찬호</b> — 33도루. 2024년 유격수 골든글러브 수상자",
+       "<b>김주원</b> — 18홈런 30도루. 2025년 유격수 골든글러브 수상자"]},
+ {k:"OF",n:"외야수",seat:3,crit:"외야 수비 720이닝 이상",
+  feat:["구자욱","레이예스","최원준","힐리어드"],
+  pts:["최대 격전지 — 21명이 3자리를 다투고, 타격 주요 타이틀(타율·출루율·안타·타점·득점·도루) 홀더가 모두 외야수",
+       "<b>구자욱</b> 타율 .371·출루율 .458 2관왕, OPS 1.039. 시즌 막판 부상으로 114경기 출전",
+       "<b>레이예스</b> 211안타로 KBO 단일시즌 최다안타 신기록, 타율 .363 109타점",
+       "<b>최원준</b> 208안타·125득점(1위)·타율 .356 / <b>힐리어드</b> 44홈런·139타점(1위). 같은 KT 소속이라 표 분산 변수",
+       "그 밖에 <b>나성범</b> 31홈런, <b>황성빈</b> 55도루, <b>박해민</b> 42도루·중견수 수비상, <b>페라자</b> OPS .901"]},
+ {k:"DH",n:"지명타자",seat:1,crit:"지명타자로 297타석 이상",
+  feat:["최형우","강백호","김재환"],
+  pts:["<b>최형우</b> — 타율 .301 18홈런 106타점. 수상 시 자신이 세운 최고령 수상 기록 경신 + 통산 9회로 단독 3위",
+       "<b>강백호</b> — 34홈런 118타점, OPS .883. 홈런·타점·OPS 모두 최형우보다 앞선 커리어하이 시즌",
+       "<b>김재환</b> 24홈런 70타점"]}];
+
+/* 컬럼 정의 */
+const fmt3 = v => v>=1 ? v.toFixed(3) : v.toFixed(3).replace(/^0/,"");
+const fmt2 = v => v.toFixed(2);
+const PCOLS = [["G","경기",3],["IP","이닝",8,"ipn"],["W","승",4],["L","패",5,null,1],["SV","세이브",6],["HLD","홀드",7],["SO","탈삼진",9],["BB","볼넷",10,null,1],["ERA","ERA",11,null,1,fmt2],["WHIP","WHIP",12,null,1,fmt2]];
+const BCOLS = [["G","경기",3],["PA","타석",4],["H","안타",5],["2B","2루타",6],["HR","홈런",7],["RBI","타점",8],["R","득점",9],["SB","도루",10],["BB","볼넷",11],["SO","삼진",12,null,1],["AVG","타율",13,null,0,fmt3],["OBP","출루율",14,null,0,fmt3],["SLG","장타율",15,null,0,fmt3],["OPS","OPS",16,null,0,fmt3]];
+const ipNum = s => {const [a,b]=s.split(" ");let n=+a;if(b)n+=b==="1/3"?1/3:2/3;return n};
+const FEATK = {P:["ERA","SO","W"],C:["HR","AVG","OPS"],"1B":["HR","RBI","OPS"],"2B":["AVG","SB","OPS"],"3B":["HR","RBI","OPS"],SS:["AVG","H","OPS"],OF:["AVG","HR","OPS"],DH:["HR","RBI","OPS"]};
+const CMPK = {P:["IP","W","SO","BB","ERA","WHIP","SV","HLD"],B:["G","PA","H","HR","RBI","R","SB","BB","SO","AVG","OBP","SLG","OPS"]};
+const NOTBEST = {"G":1,"PA":1,"IP":0};
+
+function qual(r){const q=[];if(ipNum(r[8])>=144)q.push("규정이닝");if(r[4]>=10)q.push("10승");if(r[6]>=30)q.push("30세이브");if(r[7]>=30)q.push("30홀드");if(!q.length)q.push("타이틀");return q.join("·")}
+
+/* 수상자: 12/8 발표 후 입력하면 적중 채점·수상 표시가 켜짐. 예) {P:"곽빈", C:"허인서", ..., OF:["구자욱","레이예스","최원준"], DH:"강백호"} */
+const WINNERS = {};
+/*GG-DATA-END*/
+
+/* ---------- 설정 ---------- */
+const TABS=[["HOME","한눈에"],["PICK","예측"],["P","투수"],["C","포수"],["IF","내야"],["OF","외야"],["DH","지명"]];
+const IF=["1B","2B","3B","SS"];
+const SHORT={"1B":"1루","2B":"2루","3B":"3루",SS:"유격"};
+const KEYCOLS={P:["W","IP","SO","ERA","WHIP"],C:["AVG","HR","RBI","OPS"],"1B":["AVG","HR","RBI","OPS"],"2B":["AVG","SB","OBP","OPS"],"3B":["AVG","HR","RBI","OPS"],SS:["AVG","H","SB","OPS"],OF:["AVG","HR","RBI","SB","OPS"],DH:["AVG","HR","RBI","OPS"]};
+const XSKEEP={P:["W","ERA","SO"],C:["AVG","HR","OPS"],"1B":["AVG","HR","OPS"],"2B":["AVG","SB","OPS"],"3B":["AVG","HR","OPS"],SS:["AVG","SB","OPS"],OF:["AVG","HR","OPS"],DH:["AVG","HR","OPS"]};
+
+/* ---------- 공통 ---------- */
+const ALL=[];
+PIT.forEach(r=>ALL.push({pos:"P",n:r[0],full:r[1],tm:r[2],r,ipn:ipNum(r[8]),q:qual(r)}));
+for(const k in BAT)BAT[k].forEach(r=>ALL.push({pos:k,n:r[0],full:r[1],tm:r[2],r}));
+const colsOf=p=>p==="P"?PCOLS:BCOLS;
+const val=(o,c)=>c[3]==="ipn"?o.ipn:o.r[c[2]];
+const showv=(o,c)=>c[3]==="ipn"?o.r[8]:(c[5]?c[5](o.r[c[2]]):o.r[c[2]]);
+const posObj=k=>POS.find(p=>p.k===k);
+const ofPos=k=>ALL.filter(o=>o.pos===k);
+const find=(k,n)=>ALL.find(o=>o.pos===k&&o.n===n);
+const bestOf=(k,c)=>{const L=ofPos(k).map(o=>val(o,c));return c[4]?Math.min(...L):Math.max(...L)};
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"]/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[m]));
+const emb=t=>`<img class="emb" src="data:image/webp;base64,${EMB[t]}" alt="${t}">`;
+const badges=n=>(BADGE[n]||[]).map(([c,t])=>`<span class="bdg b-${c}">${t}</span>`).join("");
+const panel=$("#panel");
+
+/* 프레임 안에서만 스크롤 (scrollIntoView는 바깥 게시글까지 움직이므로 쓰지 않음) */
+function scrollToEl(node){if(!node)return;const sb=panel.querySelector(".subbar");const off=(sb?sb.offsetHeight:0)+40;
+ panel.scrollTop=Math.max(0,node.getBoundingClientRect().top-panel.getBoundingClientRect().top+panel.scrollTop-off)}
+
+/* D-day: 보는 날짜(한국 시간) 기준으로 매일 자동 계산 */
+(function(){const n=new Date(),k=new Date(n.getTime()+(n.getTimezoneOffset()+540)*6e4);const d=Math.round((new Date(2026,11,8)-new Date(k.getFullYear(),k.getMonth(),k.getDate()))/864e5);$("#dday").textContent=d>0?`D-${d}`:d===0?"오늘 발표":""})();
+
+/* ---------- 상태 ---------- */
+let tab="HOME",pos=null,sortK=null,sortAsc=false,full=false,cmp=[];
+
+$("#tabs").innerHTML=TABS.map(([v,t])=>{const c=v==="HOME"||v==="PICK"?"":v==="IF"?IF.reduce((s,k)=>s+ofPos(k).length,0):ofPos(v).length;return `<button class="tab${v==="PICK"?" pk":""}" role="tab" type="button" data-v="${v}">${t}${c?`<small>${c}</small>`:""}</button>`}).join("");
+$("#tabs").onclick=e=>{const b=e.target.closest(".tab");if(b)go(b.dataset.v)};
+
+function go(v,p,focus){
+ const np=v==="IF"?(p||(IF.includes(pos)?pos:"1B")):(v==="HOME"||v==="PICK")?null:v;
+ if(np!==pos){cmp=[];sortK=null;sortAsc=false}
+ tab=v;pos=np;
+ document.querySelectorAll(".tab").forEach(b=>b.setAttribute("aria-selected",b.dataset.v===v));
+ panel.scrollTop=0;
+ v==="HOME"?renderHome():v==="PICK"?renderPick():renderPos();
+ if(focus)setTimeout(()=>{const tr=[...panel.querySelectorAll("#tbl tbody tr")].find(t=>t.dataset.n===focus);if(tr){scrollToEl(tr);flash(tr)}},30);
+}
+const tabOf=k=>IF.includes(k)?"IF":k;
+
+/* ---------- 탭: 한눈에 ---------- */
+function renderHome(){
+ const pcs=POS.map(p=>{const c=colsOf(p.k).find(c=>c[0]===FEATK[p.k][p.k==="P"?0:2]);
+  return `<button class="pc" data-k="${p.k}"><div class="ph"><b>${p.n}</b><small>후보 ${ofPos(p.k).length} · 수상 ${p.seat}</small><span class="go">후보 전체 ›</span></div><ul>${p.feat.slice(0,p.k==="OF"?4:3).map(n=>{const o=find(p.k,n);const b=(BADGE[n]||[])[0];return `<li>${emb(o.tm)}<span class="n">${n}</span>${b?`<span class="bdg b-${b[0]}">${b[1]}</span>`:""}<span class="v">${c[1]} ${showv(o,c)}</span></li>`}).join("")}</ul></button>`}).join("");
+ const kings=KINGS.map(k=>`<button class="kg" data-k="${k[4]}" data-n="${k[1].split("·")[0]}"><small>${k[0]}</small><b>${k[2].split("·").map(emb).join("")}${k[1]}</b><em>${k[3]}</em></button>`).join("");
+ const bars=TEAMS.map(t=>({t,L:ALL.filter(o=>o.tm===t)})).sort((a,b)=>b.L.length-a.L.length).map(({t,L})=>`<div class="tbr"><span class="tn">${emb(t)}${t}</span><span class="bar"><i style="width:${L.length*10}%"></i></span><span class="c">${L.length}명</span><span class="ap">${POS.every(p=>L.some(o=>o.pos===p.k))?"전 포지션":""}</span></div>`).join("");
+ panel.innerHTML=`<div class="pin">
+ <div class="lead"><b>포지션별 황금장갑 10자리, 후보 79명.</b> 시상식 전에 후보 기록을 미리 비교해 보세요. 수상자와 득표율은 발표 당일 이 게시물에 정리됩니다.</div>
+ <div class="steps"><div class="st done"><i></i><b>10/17</b>후보 발표</div><div class="st done"><i></i><b>11/26</b>MVP·신인상</div><div class="st nx"><i></i><b>12/8</b>골든글러브</div></div>
+ <div class="h3"><b>포지션별 주목할 후보</b><span>카드를 누르면 후보 전체 기록</span></div>
+ <div class="pgrid">${pcs}</div>
+ <div class="h3"><b>2026 타이틀 홀더</b><span>12개 부문 1위 전원 후보</span></div>
+ <div class="kings">${kings}</div>
+ <div class="h3"><b>구단별 후보 수</b><span>LG·삼성·KT 10명 최다</span></div>
+ <div class="card tbars">${bars}</div>
+ <button class="vote" data-go="PICK" style="width:100%">누가 황금장갑을 낄까? <span>내 예측 라인업 만들기 ›</span><small>10명을 골라 댓글로 남기고, 발표 후 적중 개수를 확인해 보세요</small></button>
+ </div>`;
+}
+
+/* ---------- 탭: 포지션 ---------- */
+function renderPos(){
+ const p=posObj(pos),cols=colsOf(pos),ks=FEATK[pos];
+ const sub=tab==="IF"?`<div class="chips">${IF.map(k=>`<button class="chip" data-sub="${k}" aria-pressed="${k===pos}"><span class="l">${posObj(k).n}</span><span class="s">${SHORT[k]}</span><small>${ofPos(k).length}</small></button>`).join("")}</div>`:`<div class="chips"><span class="chip" aria-pressed="true" style="cursor:default">${p.n}<small>${ofPos(pos).length}</small></span></div>`;
+ const feats=p.feat.map(n=>{const o=find(pos,n);return `<button class="fc" data-n="${esc(n)}"><div class="t">${emb(o.tm)}${n}</div><div class="bd">${badges(n)}</div><div class="ks">${ks.map(k=>{const c=cols.find(c=>c[0]===k);return `<div><small>${c[1]}</small><b class="${val(o,c)===bestOf(pos,c)?"best":""}">${showv(o,c)}</b></div>`}).join("")}</div></button>`}).join("");
+ panel.innerHTML=`<div class="subbar">${sub}<div class="r"><button class="seg" data-f="0">주요<span class="l"> 기록</span></button><button class="seg" data-f="1">전체<span class="l"> 기록</span></button></div></div>
+ <div class="pin">
+ <div class="ptitle"><b>${p.n}</b><span>후보 ${ofPos(pos).length}명 · 수상 ${p.seat}명</span></div>
+ <div class="crit">후보 기준 · ${p.crit}</div>
+ <ul class="card pts">${p.pts.map(x=>`<li>${x}</li>`).join("")}</ul>
+ <div class="h3"><b>주목할 후보</b><span>언론 보도에서 주로 거론된 후보</span></div>
+ <div class="feats">${feats}</div>
+ <div class="h3"><b>후보 비교</b><span>아래 표에서 최대 3명 선택</span></div>
+ <div class="cmpbox" id="cmpbox"></div>
+ <div class="h3"><b>후보 전체 기록</b><span>${pos==="P"?"이닝":"타석"} 많은 순</span></div>
+ <div class="tw"><table id="tbl"><thead></thead><tbody></tbody></table></div>
+ <div class="hint">행을 누르면 비교에 담겨요 · 금색은 이 포지션 후보 중 1위 · 열 제목을 누르면 정렬</div>
+ </div>`;
+ renderTable();renderCmp();
+}
+function renderTable(){
+ panel.querySelectorAll(".seg").forEach(b=>b.setAttribute("aria-pressed",(b.dataset.f==="1")===full));
+ const all=colsOf(pos),cols=full?all:KEYCOLS[pos].map(k=>all.find(c=>c[0]===k)),xs=XSKEEP[pos];
+ const hide=c=>!full&&!xs.includes(c[0])?"xs":"";
+ let L=ofPos(pos);
+ if(sortK){const c=all.find(c=>c[0]===sortK);L=[...L].sort((a,b)=>sortAsc?val(a,c)-val(b,c):val(b,c)-val(a,c))}
+ $("#tbl thead").innerHTML=`<tr><th class="l" style="cursor:default"></th><th class="l" style="cursor:default">선수</th>${cols.map(c=>`<th data-k="${c[0]}" class="${hide(c)} ${sortK===c[0]?"on"+(sortAsc?" asc":""):""}">${c[1]}</th>`).join("")}</tr>`;
+ $("#tbl tbody").innerHTML=L.map((o,i)=>{const on=cmp.includes(o.n);return `<tr data-n="${esc(o.n)}" class="${on?"sel":""}"><td class="rk">${i+1}</td><td class="l nm"><div class="r1"><span class="ck ${on?"on":""}"></span>${emb(o.tm)}<b>${o.n}</b><span class="tt">${o.tm}</span></div><div class="bds">${badges(o.n)}${pos==="P"&&o.q!=="규정이닝"?`<span class="q">${o.q}</span>`:""}</div></td>${cols.map(c=>{const v=val(o,c);const b=!["G","PA","IP"].includes(c[0])&&v===bestOf(pos,c);return `<td class="${hide(c)} ${b?"best":""}">${showv(o,c)}</td>`}).join("")}</tr>`}).join("");
+}
+function renderCmp(){
+ const box=$("#cmpbox");if(!box)return;
+ if(cmp.length<2){box.innerHTML=`<div class="em">${cmp.length?`<b>${cmp[0]}</b> 선택됨 — 한 명 더 고르면 바로 비교돼요`:"표에서 선수를 2~3명 누르면 여기서 기록을 나란히 비교할 수 있어요"}</div>`;return}
+ const cols=colsOf(pos),keys=CMPK[pos==="P"?"P":"B"],os=cmp.map(n=>find(pos,n));
+ let h=`<div class="hd">${os.length}명 비교 · ▲ 항목별 최고<button id="cclr">선택 해제</button></div><div style="overflow-x:auto"><table class="cmp"><thead><tr><th class="k"></th>${os.map(o=>`<th>${emb(o.tm)}${o.n}</th>`).join("")}</tr></thead><tbody>`;
+ keys.forEach(k=>{const c=cols.find(c=>c[0]===k),vs=os.map(o=>val(o,c)),lo=!!c[4],b=lo?Math.min(...vs):Math.max(...vs),mx=Math.max(...vs)||1,nw=k==="G"||k==="PA";
+  h+=`<tr><td class="k">${c[1]}</td>${os.map((o,i)=>{const w=!nw&&vs[i]===b&&vs.filter(v=>v===b).length<os.length;const pct=lo?(Math.min(...vs)/(vs[i]||1))*100:(vs[i]/mx)*100;return `<td class="${w?"win":""}">${showv(o,c)}<div class="bar"><i style="width:${Math.max(4,pct)}%"></i></div></td>`}).join("")}</tr>`});
+ h+=`<tr><td class="k">수상</td>${os.map(o=>`<td style="white-space:normal">${badges(o.n)||"-"}</td>`).join("")}</tr></tbody></table></div>`;
+ box.innerHTML=h;
+}
+function toggle(n){
+ if(cmp.includes(n))cmp=cmp.filter(x=>x!==n);
+ else{if(cmp.length>=3){toast("최대 3명까지 비교할 수 있어요");return}cmp.push(n)}
+ renderTable();renderCmp();
+ if(cmp.length===2&&!cmp.includes(n)===false)toast("위 '후보 비교'에 표시됐어요");
+}
+function flash(tr){tr.animate([{background:"#fff1c9"},{background:"#fff1c9",offset:.6},{background:"transparent"}],{duration:1800})}
+let tt;function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("on");clearTimeout(tt);tt=setTimeout(()=>t.classList.remove("on"),1800)}
+
+panel.addEventListener("click",e=>{
+ let x;
+ if(tab==="PICK")return;
+ if(x=e.target.closest("[data-go]"))return go(x.dataset.go);
+ if(x=e.target.closest(".pc"))return go(tabOf(x.dataset.k),x.dataset.k);
+ if(x=e.target.closest(".kg"))return go(tabOf(x.dataset.k),x.dataset.k,x.dataset.n);
+ if(x=e.target.closest("[data-sub]"))return go("IF",x.dataset.sub);
+ if(x=e.target.closest(".seg")){full=x.dataset.f==="1";return renderTable()}
+ if(x=e.target.closest("#cclr")){cmp=[];renderTable();return renderCmp()}
+ if(x=e.target.closest(".fc")){const tr=[...panel.querySelectorAll("#tbl tbody tr")].find(t=>t.dataset.n===x.dataset.n);if(tr){scrollToEl(tr);flash(tr)}return}
+ if(x=e.target.closest("th[data-k]")){const k=x.dataset.k;if(sortK===k)sortAsc=!sortAsc;else{sortK=k;sortAsc=!!colsOf(pos).find(c=>c[0]===k)[4]}return renderTable()}
+ if(x=e.target.closest("tbody tr[data-n]"))return toggle(x.dataset.n);
+});
+
+
+/* ---------- 탭: 내 예측 라인업 ---------- */
+const OPS=/[?&]ops\b/.test(location.search);
+const SLOTS=[["P","투수",50,64],["C","포수",50,91],["1B","1루수",80,67],["2B","2루수",63,44],["3B","3루수",20,67],["SS","유격수",37,44],["OF0","좌익",17,24],["OF1","중견",50,12],["OF2","우익",83,24],["DH","지명",86,91]];
+const SHORTP={P:"투수",C:"포수","1B":"1루",  "2B":"2루","3B":"3루",SS:"유격",OF:"외야",DH:"지명"};
+const slotPos=id=>id.startsWith("OF")?"OF":id;
+let pick={},cur=null;
+try{pick=JSON.parse(localStorage.getItem("gg26-pick")||"{}")||{}}catch(e){pick={}}
+const save=()=>{try{localStorage.setItem("gg26-pick",JSON.stringify(pick))}catch(e){}};
+const filled=()=>SLOTS.filter(s=>pick[s[0]]).length;
+const nextEmpty=()=>{const s=SLOTS.find(s=>!pick[s[0]]);return s?s[0]:null};
+const hasWin=()=>WINNERS&&Object.keys(WINNERS).length>0;
+const isWin=(k,n)=>hasWin()&&(k==="OF"?(WINNERS.OF||[]).includes(n):WINNERS[k]===n);
+
+function renderPick(){
+ if(cur===null||pick[cur])cur=nextEmpty();
+ const n=filled(),won=hasWin();
+ let score="";
+ if(won&&n){const h=SLOTS.filter(s=>pick[s[0]]&&isWin(slotPos(s[0]),pick[s[0]])).length;score=`<div class="score"><b>${h}/10</b><span>내 예측 적중 · 수상자 발표 결과 반영</span></div>`}
+ const field=`<div class="field">${FIELD_SVG}${SLOTS.map(([id,lb,x,y])=>{const nm=pick[id],o=nm&&find(slotPos(id),nm);
+  const st=won&&nm?(isWin(slotPos(id),nm)?"hit":"miss"):"";
+  return `<button class="slot ${nm?"":"empty"} ${cur===id?"on":""} ${st}" data-slot="${id}" style="left:${x}%;top:${y}%">${st?`<span class="mk">${st==="hit"?"✓":"✗"}</span>`:""}<small>${lb}</small><span class="nm">${o?emb(o.tm)+nm:"+ 선택"}</span></button>`}).join("")}</div>`;
+ panel.innerHTML=`<div class="pin">${OPS?opsPanel():""}
+ <div class="lead"><b>나만의 골든글러브 10인을 골라 보세요.</b> 자리를 누르고 후보를 고르면 됩니다. 완성하면 댓글에 붙일 수 있는 예측 라인업이 만들어져요.</div>
+ <div class="h3"><b>내 예측 라인업</b><span>예측은 이 기기에만 저장돼요</span></div>
+ <div class="pkwrap"><div>
+  <div class="prog"><b>${n}/10</b><span class="pb"><i style="width:${n*10}%"></i></span>${n?`<button class="rs" id="rs">초기화</button>`:""}</div>
+  ${score}${field}
+ </div><div class="side">${n===10&&cur===null?doneCard():picker()}</div></div>
+ </div>`;
+}
+function picker(){
+ if(!cur)return "";
+ const k=slotPos(cur),p=posObj(k),cols=colsOf(k),ks=FEATK[k];
+ const used=k==="OF"?["OF0","OF1","OF2"].filter(s=>s!==cur).map(s=>pick[s]).filter(Boolean):[];
+ const row=o=>`<button class="pkr ${pick[cur]===o.n?"me":""} ${used.includes(o.n)?"used":""}" data-n="${esc(o.n)}" ${used.includes(o.n)?"disabled":""}>${emb(o.tm)}<div class="nm"><b>${o.n}</b><div class="bds">${badges(o.n)}</div></div><div class="st3">${ks.map(kk=>{const c=cols.find(c=>c[0]===kk);return `<span><small>${c[1]}</small><b>${showv(o,c)}</b></span>`}).join("")}</div></button>`;
+ const L=ofPos(k),F=p.feat.map(n=>find(k,n)),R=L.filter(o=>!p.feat.includes(o.n));
+ const lb=SLOTS.find(s=>s[0]===cur)[1];
+ return `<div class="card picker"><div class="ph"><b>${k==="OF"?`외야수 (${lb})`:p.n} 고르기</b><span>후보 ${L.length}명${k==="OF"?" · 외야는 3명 선택":""}</span></div>
+ <div class="grp">주목할 후보</div>${F.map(row).join("")}<div class="grp">그 밖의 후보 (${R.length})</div>${R.map(row).join("")}</div>`;
+}
+function lineText(){
+ const g=k=>k==="OF"?["OF0","OF1","OF2"].map(s=>pick[s]).join("·"):pick[k];
+ return "[내 골든글러브 예측] "+["P","C","1B","2B","3B","SS","OF","DH"].map(k=>`${SHORTP[k]} ${g(k)}`).join(" / ");
+}
+function doneCard(){
+ const li=["P","C","1B","2B","3B","SS","OF0","OF1","OF2","DH"].map(id=>{const k=slotPos(id),o=find(k,pick[id]);return `<li><small>${SHORTP[k]}</small>${emb(o.tm)}<b>${o.n}</b></li>`}).join("");
+ return `<div class="done"><h4>예측 라인업 완성!</h4><ol>${li}</ol>
+ <textarea id="ltxt" readonly>${esc(lineText())}</textarea>
+ <div class="bt"><button class="btn g" id="cpy">댓글용 텍스트 복사</button><button class="btn w" id="edit">수정</button></div>
+ <div class="nt">복사한 라인업을 <b>이 게시물 댓글</b>에 남겨 주세요. 12/8 발표 후 <b>이 게시물</b>에서 내 예측 적중 개수를 확인할 수 있어요.</div></div>`;
+}
+async function copyText(t){
+ try{await navigator.clipboard.writeText(t);return true}catch(e){}
+ try{const ta=$("#ltxt");ta.focus();ta.select();if(document.execCommand("copy"))return true}catch(e){}
+ return false;
+}
+panel.addEventListener("click",async e=>{
+ if(tab!=="PICK")return;
+ let x;
+ if(x=e.target.closest("[data-slot]")){cur=x.dataset.slot;renderPick();return}
+ if(x=e.target.closest(".pkr")){pick[cur]=x.dataset.n;save();cur=nextEmpty();renderPick();
+  if(window.innerWidth<720){const f=panel.querySelector(".pkwrap");if(f)scrollToEl(f)}return}
+ if(x=e.target.closest("#rs")){pick={};save();cur=null;renderPick();return}
+ if(x=e.target.closest("#edit")){cur="P";renderPick();return}
+ if(x=e.target.closest("#cpy")){const ok=await copyText(lineText());toast(ok?"복사했어요 · 댓글에 붙여 넣어 주세요":"위 텍스트를 길게 눌러 복사해 주세요");return}
+ if(x=e.target.closest("#opsWin")){opsWin();return}
+});
+
+/* 필드 그림 */
+const FIELD_SVG=`<svg viewBox="0 0 100 86" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="gr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a6447"/><stop offset="1" stop-color="#357a57"/></linearGradient></defs><rect width="100" height="86" fill="url(#gr)"/><path d="M50,82 L1,33 Q50,-14 99,33 Z" fill="#3b8460" opacity=".55"/><path d="M50,82 L1,33 M50,82 L99,33" stroke="#e9f3ec" stroke-width=".5" opacity=".8"/><path d="M50,84 L75,59 L50,34 L25,59 Z" fill="#b98b5c" opacity=".9"/><path d="M50,76 L67,59 L50,42 L33,59 Z" fill="#3b8460"/><circle cx="50" cy="59" r="3.2" fill="#b98b5c"/><rect x="48.6" y="80.4" width="2.8" height="2.8" fill="#fff" transform="rotate(45 50 81.8)"/><rect x="66" y="57.6" width="2.4" height="2.4" fill="#fff" transform="rotate(45 67.2 58.8)"/><rect x="48.8" y="40.8" width="2.4" height="2.4" fill="#fff" transform="rotate(45 50 42)"/><rect x="31.6" y="57.6" width="2.4" height="2.4" fill="#fff" transform="rotate(45 32.8 58.8)"/></svg>`;
+
+/* ---------- 운영용(?ops): 수상자 입력 → 데이터 코드 생성 ---------- */
+function opsPanel(){
+ return `<div class="ops"><h4>운영용 · 수상자 입력 (12/8 발표 후)</h4><div>아래 필드에서 실제 수상자 10명으로 라인업을 채운 뒤 버튼을 누르고, 생성된 줄로 파일의 <b>/*GG-DATA-START*/</b> 구간 WINNERS 줄을 바꿔 주세요. 이용자 화면에 적중 채점이 켜집니다.</div>
+ <div class="bt"><button id="opsWin">지금 라인업을 수상자로 → WINNERS 코드 생성</button></div>
+ <textarea id="opsOut" readonly placeholder="여기에 코드가 생성됩니다"></textarea></div>`;
+}
+function opsWin(){const W={};["P","C","1B","2B","3B","SS","DH"].forEach(k=>{if(pick[k])W[k]=pick[k]});W.OF=["OF0","OF1","OF2"].map(s=>pick[s]).filter(Boolean);
+ $("#opsOut").value="const WINNERS = "+JSON.stringify(W)+";"}
+
+go("HOME");
+</script>
+</body>
+</html>
