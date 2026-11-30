@@ -265,6 +265,13 @@ td.nm .q{font-size:11px;color:var(--mute);font-weight:700}
 .gate p{font-size:13.5px;color:var(--sub)}
 .gate a{margin-top:8px;display:inline-block;background:var(--navy);color:#fff;text-decoration:none;font-weight:800;font-size:14px;padding:9px 18px;border-radius:999px}
 .gate a[href=""]{display:none}
+
+/* 기록실 게시글 링크 (iframe 주소의 &r=글번호 가 있을 때만 표시) */
+.reclink{display:flex;align-items:center;gap:8px;margin-top:10px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 13px;font-size:13.5px;color:var(--sub);text-decoration:none}
+.reclink b{color:var(--navy)}
+.reclink:hover{border-color:var(--navy)}
+.reclink i{margin-left:auto;font-style:normal;font-weight:900;color:var(--navy)}
+.ft a.asof{color:var(--navy);font-weight:800;text-decoration:none}
 </style>
 </head>
 <body>
@@ -280,7 +287,7 @@ td.nm .q{font-size:11px;color:var(--mute);font-weight:700}
   <div class="tabs" role="tablist" aria-label="보기 선택" id="tabs"></div>
  </div>
  <div class="panel" id="panel" role="tabpanel"></div>
- <div class="ft"><span class="msg">수상자와 득표율은 <b>발표 당일 이 게시물</b>에 정리됩니다</span><span class="asof">정규시즌 최종 기록 기준</span></div>
+ <div class="ft"><span class="msg">수상자와 득표율은 <b>발표 당일 이 게시물</b>에 정리됩니다</span><span class="asof" id="ftR">정규시즌 최종 기록 기준</span></div>
  <div class="toast" id="toast"></div>
 </div>
 
@@ -310,6 +317,11 @@ document.getElementById("gateLink").setAttribute("href",GATE_URL);
  if(!a||!/^[A-Za-z0-9_]{1,40}$/.test(g))return;
  var b='https://gall.dcinside.com/'+(q.get('t')==='m'?'mgallery/':'')+'board/';
  if(/^\d{1,12}$/.test(n)){a.href=b+'view/?id='+g+'&no='+n;a.textContent='게시글에서 보기'}else a.href=b+'lists/?id='+g}catch(e){}})();
+/* 기록실 게시글 링크: iframe 주소에 &r=기록실 글번호 (같은 갤러리 기준, 다른 갤러리면 &rg=갤러리ID, 마이너면 &rt=m) */
+const REC_URL=(function(){try{var q=new URLSearchParams(location.search),r=q.get('r')||'',g=q.get('rg')||q.get('g')||'',t=q.get('rg')?q.get('rt'):(q.get('rt')||q.get('t'));
+ if(!/^\d{1,12}$/.test(r)||!/^[A-Za-z0-9_]{1,40}$/.test(g))return '';
+ return 'https://gall.dcinside.com/'+(t==='m'?'mgallery/':'')+'board/view/?id='+g+'&no='+r}catch(e){return ''}})();
+if(REC_URL){const f=document.getElementById('ftR');if(f){const a=document.createElement('a');a.className='asof';a.id='ftR';a.href=REC_URL;a.target='_blank';a.rel='noopener';a.textContent='선수 기록실 2026 ›';f.replaceWith(a)}}
 
 /*GG-DATA-START*/
 const TEAM = {KT:"#1b1b1b","삼성":"#074ca1",LG:"#c30452","두산":"#131230",SSG:"#ce0e2d",NC:"#315288","한화":"#fc4e00","롯데":"#041e42",KIA:"#ea0029","키움":"#820024"};
@@ -567,6 +579,7 @@ function renderPos(){
  <div class="h3"><b>후보 전체 기록</b><span>${pos==="P"?"이닝":"타석"} 많은 순</span></div>
  <div class="tw"><table id="tbl"><thead></thead><tbody></tbody></table></div>
  <div class="hint">행을 누르면 비교에 담겨요 · 금색은 이 포지션 후보 중 1위 · 열 제목을 누르면 정렬</div>
+ ${REC_URL?`<a class="reclink" href="${REC_URL}" target="_blank" rel="noopener"><span>자세한 선수 기록은 <b>KBO 선수 기록실 2026</b>에서 확인해 주세요</span><i>›</i></a>`:""}
  </div>`;
  renderTable();renderCmp();
 }
