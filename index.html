@@ -275,6 +275,32 @@ td.nm .q{font-size:11px;color:var(--mute);font-weight:700}
 .ft a.asof{color:var(--navy);font-weight:800;text-decoration:none;white-space:nowrap}
 .ft a.asof .s{display:none}
 @media (max-width:640px){.ft a.asof .l{display:none}.ft a.asof .s{display:inline}}
+
+/* 예측 투표 (Cloudflare Worker) */
+.vbox{margin-top:10px;border-top:1px dashed #efd9a0;padding-top:10px}
+.vbox .ts{position:absolute;width:1px;height:1px;overflow:hidden;opacity:0;pointer-events:none}   /* 보안 확인은 화면에 보이지 않게 (외부 링크·로고 노출 없음) */
+.lineup-done{position:relative}
+.vbox .vst{font-size:12.5px;color:var(--sub);margin-top:6px;text-align:center}
+.vbox .vst b{color:var(--navy)}
+.vbox .vst.ok b{color:#1d7a46}
+.vbox .vst.err{color:#b4361f}
+.btn.n{background:var(--navy);color:#fff;width:100%}
+.btn:disabled{opacity:.5;cursor:default}
+.res .lock{padding:16px;text-align:center;font-size:13px;color:var(--sub);line-height:1.6}
+.res .lock button{margin-top:6px;font-size:12.5px;font-weight:800;color:var(--ac)}
+.rp{padding:9px 12px;border-bottom:1px solid var(--line)}
+.rp:last-child{border-bottom:0}
+.rp h5{font-size:13px;margin-bottom:5px;display:flex;justify-content:space-between}
+.rp h5 span{font-size:11px;color:var(--mute);font-weight:700}
+.rr{display:grid;grid-template-columns:86px 1fr 44px;align-items:center;gap:8px;font-size:12.5px;margin-top:3px}
+.rr .n{display:flex;align-items:center;gap:4px;font-weight:800;white-space:nowrap;overflow:hidden}
+.rr .bar{height:9px;background:#eef0f6;border-radius:5px;overflow:hidden}
+.rr .bar i{display:block;height:100%;background:#a9bde6;border-radius:5px}
+.rr.me .bar i{background:var(--gold)}
+.rr.win .n:after{content:"수상";font-size:10px;background:#22a061;color:#fff;border-radius:4px;padding:0 4px;margin-left:3px}
+.rr .p{text-align:right;font-weight:800;font-variant-numeric:tabular-nums}
+.rtot{display:flex;justify-content:space-between;align-items:center;padding:9px 12px;border-bottom:1px solid var(--line);font-size:12.5px;color:var(--sub)}
+.rtot b{color:var(--navy);font-size:15px}
 </style>
 </head>
 <body>
@@ -310,6 +336,7 @@ const GATE_URL="";
    if(ao&&ao.length){ok=true;for(var i=0;i<ao.length;i++){if(!OK.test(host(ao[i])))ok=false}}
    else ok=OK.test(host(document.referrer))}}
  window.__DC_OK=ok;
+ window.__DC_EMBED=ok&&!local&&!ops;   // 디시 게시물 iframe 안에서 열린 경우에만 투표 허용
  if(!ok)document.documentElement.classList.add('blocked');
 })();
 const MANDU="data:image/webp;base64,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";
@@ -562,7 +589,7 @@ function renderHome(){
  <div class="h3"><b>구단별 후보 수</b><span>LG·삼성·KT 10명 최다</span></div>
  <div class="card tbars">${bars}</div>
  ${REC_URL?`<a class="reclink" href="${REC_URL}" target="_blank" rel="noopener"><span>자세한 선수 기록은 <b>KBO 선수 기록실 2026</b>에서 확인해 주세요</span><i>›</i></a>`:""}
- <button class="vote" data-go="PICK" style="width:100%">누가 황금장갑을 낄까? <span>내 예측 라인업 만들기 ›</span><small>10명을 골라 댓글로 남기고, 발표 후 적중 개수를 확인해 보세요</small></button>
+ <button class="vote" data-go="PICK" style="width:100%">누가 황금장갑을 낄까? <span>내 예측 라인업으로 투표하기 ›</span><small>10명을 골라 투표하고, 갤러들의 예측 결과와 발표 후 적중 개수를 확인해 보세요</small></button>
  </div>`;
 }
 
@@ -643,8 +670,67 @@ const nextEmpty=()=>{const s=SLOTS.find(s=>!pick[s[0]]);return s?s[0]:null};
 const hasWin=()=>WINNERS&&Object.keys(WINNERS).length>0;
 const isWin=(k,n)=>hasWin()&&(k==="OF"?(WINNERS.OF||[]).includes(n):WINNERS[k]===n);
 
+/* ---------- 예측 투표 서버 ---------- */
+const VOTE_API="https://gg-vote.dc-sports.workers.dev";
+const TS_SITEKEY="0x4AAAAAAGb3wYJdImf2s7bz";
+const VOTE_CLOSE=Date.parse("2026-12-08T00:00:00+09:00");   // 12/7 23:59 마감 (서버와 동일)
+const voteOpen=()=>Date.now()<VOTE_CLOSE;
+let CID="";try{CID=localStorage.getItem("gg26-cid")||""}catch(e){}
+if(!/^[a-z0-9]{16,40}$/.test(CID)){CID=Array.from(crypto.getRandomValues(new Uint8Array(16)),b=>(b%36).toString(36)).join("")+Date.now().toString(36);try{localStorage.setItem("gg26-cid",CID)}catch(e){}}
+let voted=null;try{voted=JSON.parse(localStorage.getItem("gg26-voted")||"null")}catch(e){}
+let RES=null,resAt=0,showRes=false,tsToken="",tsId=null,voteBusy=false,voteMsg="";
+const lineupObj=()=>({P:pick.P,C:pick.C,"1B":pick["1B"],"2B":pick["2B"],"3B":pick["3B"],SS:pick.SS,OF:[pick.OF0,pick.OF1,pick.OF2],DH:pick.DH});
+const sameAsVoted=()=>voted&&JSON.stringify(voted.l)===JSON.stringify(lineupObj());
+async function loadRes(force){
+ if(!force&&RES&&Date.now()-resAt<60000)return;
+ try{const r=await fetch(VOTE_API+"/results",force?{cache:"no-store"}:{});if(r.ok){RES=await r.json();resAt=Date.now()}}catch(e){}
+}
+function loadTS(){
+ if(window.turnstile||document.getElementById("tsjs"))return;
+ const s=document.createElement("script");s.id="tsjs";s.async=true;s.src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";document.head.appendChild(s);
+}
+function mountTS(){
+ const el=document.getElementById("ts");if(!el||!voteOpen()||!window.__DC_EMBED)return;
+ loadTS();
+ const t0=Date.now();
+ const go=()=>{if(!window.turnstile){if(Date.now()-t0>8000){const b=document.getElementById("vbtn");if(b&&!voteBusy)b.disabled=false;return}setTimeout(go,300);return}
+  try{if(tsId!==null)turnstile.remove(tsId)}catch(e){}
+  tsToken="";tsId=turnstile.render(el,{sitekey:TS_SITEKEY,appearance:"interaction-only",language:"ko",callback:t=>{tsToken=t;const b=document.getElementById("vbtn");if(b&&!voteBusy)b.disabled=false},"expired-callback":()=>{tsToken="";const b=document.getElementById("vbtn");if(b)b.disabled=true},"error-callback":()=>{tsToken=""}})};
+ go();
+}
+async function sendVote(){
+ if(voteBusy||filled()<10||!window.__DC_EMBED)return;
+ voteBusy=true;voteMsg="";const b=document.getElementById("vbtn");if(b){b.disabled=true;b.textContent="투표하는 중..."}
+ const ERR={captcha:"보안 확인에 실패했어요. 잠시 후 다시 눌러 주세요.",limit:"같은 네트워크에서 투표가 너무 많아요. 잠시 후 다시 시도해 주세요.",closed:"투표가 마감됐어요.",lineup:"라인업을 다시 확인해 주세요.",origin:"갤러리 게시물에서만 투표할 수 있어요."};
+ try{
+  const r=await fetch(VOTE_API+"/vote",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({cid:CID,lineup:lineupObj(),token:tsToken})});
+  const j=await r.json().catch(()=>({}));
+  if(j.ok){voted={l:lineupObj(),at:Date.now()};try{localStorage.setItem("gg26-voted",JSON.stringify(voted))}catch(e){}voteMsg=j.updated?"ok|투표를 수정했어요":"ok|투표했어요";showRes=true;await loadRes(true)}
+  else{voteMsg="err|"+(ERR[j.error]||"투표에 실패했어요. 잠시 후 다시 시도해 주세요.");if(j.error==="captcha"){try{turnstile.reset(tsId)}catch(e){}}}
+ }catch(e){voteMsg="err|연결이 불안정해요. 잠시 후 다시 시도해 주세요."}
+ voteBusy=false;renderPick();
+}
+function voteBox(){
+ if(voteOpen()&&!window.__DC_EMBED)return `<div class="vbox"><div class="vst"><b>투표는 디시인사이드 갤러리 게시물 안에서만 할 수 있어요.</b></div></div>`;
+ if(!voteOpen())return `<div class="vbox"><div class="vst"><b>투표가 마감됐어요.</b> 아래에서 갤러들의 예측 결과를 확인해 보세요.</div></div>`;
+ const same=sameAsVoted();
+ if(!same&&voteMsg.startsWith("ok|"))voteMsg="";
+ const [k,m]=(voteMsg||"").split("|");
+ const status=m?`<div class="vst ${k}">${k==="ok"?`<b>${m}</b> · 라인업을 바꾸면 다시 투표해 수정할 수 있어요`:m}</div>`:(voted?`<div class="vst ok"><b>투표 완료</b> · ${same?"라인업을 바꾸면 다시 투표해 수정할 수 있어요":"라인업이 바뀌었어요. 다시 투표하면 수정돼요"}</div>`:`<div class="vst">1인 1표 · 12/7(월) 23:59 마감 · 마감 전까지 수정 가능</div>`);
+ return `<div class="vbox">${same?"":`<div class="ts" id="ts" aria-hidden="true"></div>`}<button class="btn n" id="vbtn" ${same?"disabled":"disabled"}>${same?"이 라인업으로 투표 완료":voted?"바뀐 라인업으로 다시 투표하기":"이 라인업으로 투표하기"}</button>${status}</div>`;
+}
+function results(){
+ if(!RES)return `<div class="lock">예측 현황을 불러오는 중이에요...</div>`;
+ if(!RES.total)return `<div class="lock">아직 투표가 없어요. 첫 번째로 예측을 남겨 보세요!</div>`;
+ if(!voted&&!showRes&&voteOpen()&&!hasWin())return `<div class="lock">투표하면 다른 갤러들의 예측을 볼 수 있어요.<br><button id="peek">투표 없이 결과 먼저 보기</button></div>`;
+ const mine=k=>k==="OF"?[pick.OF0,pick.OF1,pick.OF2]:[pick[k]];
+ return `<div class="rtot"><span>참여 <b>${RES.total.toLocaleString()}</b>명</span><span>금색 막대는 내 선택 · 외야는 3명 선택 기준</span></div>`+POS.map(p=>{const V=RES.pos[p.k]||{};
+  const top=Object.entries(V).sort((a,b)=>b[1]-a[1]).slice(0,p.k==="OF"?5:3);
+  return `<div class="rp"><h5>${p.n}<span>${p.seat>1?"수상 3명":"수상 1명"}</span></h5>${top.map(([n,v])=>{const o=find(p.k,n);if(!o)return "";const pct=Math.round(v/RES.total*1000)/10;return `<div class="rr ${mine(p.k).includes(n)?"me":""} ${isWin(p.k,n)?"win":""}"><span class="n">${emb(o.tm)}${n}</span><span class="bar"><i style="width:${pct}%"></i></span><span class="p">${pct}%</span></div>`}).join("")}</div>`}).join("");
+}
+
 function renderPick(){
- if(cur===null||pick[cur])cur=nextEmpty();
+ if(cur===null&&filled()<10)cur=nextEmpty();
  const n=filled(),won=hasWin();
  let score="";
  if(won&&n){const h=SLOTS.filter(s=>pick[s[0]]&&isWin(slotPos(s[0]),pick[s[0]])).length;score=`<div class="score"><b>${h}/10</b><span>내 예측 적중 · 수상자 발표 결과 반영</span></div>`}
@@ -652,13 +738,17 @@ function renderPick(){
   const st=won&&nm?(isWin(slotPos(id),nm)?"hit":"miss"):"";
   return `<button class="slot ${nm?"":"empty"} ${cur===id?"on":""} ${st}" data-slot="${id}" style="left:${x}%;top:${y}%">${st?`<span class="mk">${st==="hit"?"✓":"✗"}</span>`:""}<small>${lb}</small><span class="nm">${o?emb(o.tm)+nm:"+ 선택"}</span></button>`}).join("")}</div>`;
  panel.innerHTML=`<div class="pin">${OPS?opsPanel():""}
- <div class="lead"><b>나만의 골든글러브 10인을 골라 보세요.</b> 자리를 누르고 후보를 고르면 됩니다. 완성하면 댓글에 붙일 수 있는 예측 라인업이 만들어져요.</div>
+ <div class="lead"><b>나만의 골든글러브 10인을 골라 보세요.</b> 자리를 누르고 후보를 고르면 됩니다. 완성하면 <b>투표</b>하고, 댓글에 붙일 예측 라인업도 만들어져요.</div>
  <div class="h3"><b>내 예측 라인업</b><span>예측은 이 기기에만 저장돼요</span></div>
  <div class="pkwrap"><div>
   <div class="prog"><b>${n}/10</b><span class="pb"><i style="width:${n*10}%"></i></span>${n?`<button class="rs" id="rs">초기화</button>`:""}</div>
   ${score}${field}
  </div><div class="side">${n===10&&cur===null?doneCard():picker()}</div></div>
+ <div class="h3"><b>갤러 예측 현황</b><span>${voteOpen()?"실시간 집계":"최종 집계"}</span></div>
+ <div class="card res">${results()}</div>
  </div>`;
+ if(n===10&&cur===null&&!sameAsVoted())mountTS();
+ if(!RES||Date.now()-resAt>60000)loadRes().then(()=>{if(tab==="PICK"){const el=panel.querySelector(".res");if(el)el.innerHTML=results()}});
 }
 function picker(){
  if(!cur)return "";
@@ -676,10 +766,11 @@ function lineText(){
 }
 function doneCard(){
  const li=["P","C","1B","2B","3B","SS","OF0","OF1","OF2","DH"].map(id=>{const k=slotPos(id),o=find(k,pick[id]);return `<li><small>${SHORTP[k]}</small>${emb(o.tm)}<b>${o.n}</b></li>`}).join("");
- return `<div class="lineup-done"><h4>예측 라인업 완성!</h4><ol>${li}</ol>
- <textarea id="ltxt" readonly>${esc(lineText())}</textarea>
+ return `<div class="lineup-done"><h4>예측 라인업 완성! 투표하고 댓글로도 남겨 보세요</h4><ol>${li}</ol>
+ ${voteBox()}
+ <textarea id="ltxt" readonly style="margin-top:10px">${esc(lineText())}</textarea>
  <div class="bt"><button class="btn g" id="cpy">댓글용 텍스트 복사</button><button class="btn w" id="edit">수정</button></div>
- <div class="nt">복사한 라인업을 <b>이 게시물 댓글</b>에 남겨 주세요. 12/8 발표 후 <b>이 게시물</b>에서 내 예측 적중 개수를 확인할 수 있어요.</div></div>`;
+ <div class="nt">복사한 라인업을 <b>이 게시물 댓글</b>에도 남겨 주세요. 12/8 발표 후 <b>이 게시물</b>에서 내 예측 적중 개수를 확인할 수 있어요.</div></div>`;
 }
 async function copyText(t){
  try{await navigator.clipboard.writeText(t);return true}catch(e){}
@@ -694,6 +785,8 @@ panel.addEventListener("click",async e=>{
   if(window.innerWidth<720){const f=panel.querySelector(".pkwrap");if(f)scrollToEl(f)}return}
  if(x=e.target.closest("#rs")){pick={};save();cur=null;renderPick();return}
  if(x=e.target.closest("#edit")){cur="P";renderPick();return}
+ if(x=e.target.closest("#vbtn")){sendVote();return}
+ if(x=e.target.closest("#peek")){showRes=true;renderPick();return}
  if(x=e.target.closest("#cpy")){const ok=await copyText(lineText());toast(ok?"복사했어요 · 댓글에 붙여 넣어 주세요":"위 텍스트를 길게 눌러 복사해 주세요");return}
  if(x=e.target.closest("#opsWin")){opsWin();return}
 });
