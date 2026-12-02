@@ -301,6 +301,32 @@ td.nm .q{font-size:11px;color:var(--mute);font-weight:700}
 .rr .p{text-align:right;font-weight:800;font-variant-numeric:tabular-nums}
 .rtot{display:flex;justify-content:space-between;align-items:center;padding:9px 12px;border-bottom:1px solid var(--line);font-size:12.5px;color:var(--sub)}
 .rtot b{color:var(--navy);font-size:15px}
+
+/* 한눈에: 첫 화면(720px iframe)에 스크롤 없이 들어가는 요약판 */
+.home .hfirst{display:flex;flex-direction:column}
+.hh{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:7px}
+.hh b{font-size:15px;color:var(--navy)}
+.hh span{font-size:11.5px;color:var(--mute);font-weight:700}
+.board{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.bc{display:flex;flex-direction:column;justify-content:flex-start;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:7px 10px 8px;min-width:0}
+.bc:hover{border-color:var(--navy)}
+.bc .bh{display:flex;align-items:baseline;gap:5px;margin-bottom:3px}
+.bc .bh b{font-size:14.5px}
+.bc .bh small{font-size:11px;color:var(--mute);font-weight:700;white-space:nowrap}
+.bc .bh i{margin-left:auto;font-style:normal;color:var(--ac);font-weight:900}
+.bc ul{list-style:none;display:flex;flex-direction:column;gap:2px}
+.bc li{display:flex;align-items:center;gap:5px;font-size:13px;line-height:20px;min-width:0}
+.bc li .n{font-weight:800;white-space:nowrap}
+.bc li .v{margin-left:auto;font-size:11.5px;color:var(--sub);font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
+.hvote{margin-top:9px;display:grid;grid-template-columns:1fr auto;align-items:center;column-gap:10px;background:var(--navy);color:#fff;border-radius:11px;padding:10px 16px;text-align:left}
+.hvote .l1{font-size:15px;font-weight:900;color:var(--gold)}
+.hvote .l2{grid-row:2;font-size:12px;color:#cfd5f2;font-weight:600}
+.hvote .l2 b{color:#fff}
+.hvote i{grid-row:1/3;grid-column:2;font-style:normal;font-size:22px;font-weight:900;color:var(--gold)}
+.hmore{text-align:center;font-size:11.5px;color:var(--mute);font-weight:700;margin-top:8px}
+@media (max-width:719px){.bc:not([data-k="OF"]) li:nth-child(3){display:none}.bc li .v{font-size:11px}}
+@media (max-width:359px){.bc li .v{display:none}}
+@media (min-width:720px){.board{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.bc{padding:9px 11px 10px}.bc li{line-height:22px}}
 </style>
 </head>
 <body>
@@ -575,22 +601,34 @@ const tabOf=k=>IF.includes(k)?"IF":k;
 
 /* ---------- 탭: 한눈에 ---------- */
 function renderHome(){
- const pcs=POS.map(p=>{const c=colsOf(p.k).find(c=>c[0]===FEATK[p.k][p.k==="P"?0:2]);
-  return `<button class="pc" data-k="${p.k}"><div class="ph"><b>${p.n}</b><small>후보 ${ofPos(p.k).length} · 수상 ${p.seat}</small><span class="go">후보 전체 ›</span></div><ul>${p.feat.slice(0,p.k==="OF"?4:3).map(n=>{const o=find(p.k,n);const b=(BADGE[n]||[])[0];return `<li>${emb(o.tm)}<span class="n">${n}</span>${b?`<span class="bdg b-${b[0]}">${b[1]}</span>`:""}<span class="v">${c[1]} ${showv(o,c)}</span></li>`}).join("")}</ul></button>`}).join("");
+ const board=POS.map(p=>{const c=colsOf(p.k).find(c=>c[0]===FEATK[p.k][p.k==="P"?0:2]);
+  return `<button class="bc" data-k="${p.k}"><div class="bh"><b>${p.n}</b><small>후보 ${ofPos(p.k).length}${p.seat>1?` · ${p.seat}명 수상`:""}</small><i>›</i></div><ul>${p.feat.slice(0,3).map(n=>{const o=find(p.k,n);return `<li>${emb(o.tm)}<span class="n">${n}</span><span class="v">${c[1]} ${showv(o,c)}</span></li>`}).join("")}</ul></button>`}).join("");
  const kings=KINGS.map(k=>`<button class="kg" data-k="${k[4]}" data-n="${k[1].split("·")[0]}"><small>${k[0]}</small><b>${k[2].split("·").map(emb).join("")}${k[1]}</b><em>${k[3]}</em></button>`).join("");
  const bars=TEAMS.map(t=>({t,L:ALL.filter(o=>o.tm===t)})).sort((a,b)=>b.L.length-a.L.length).map(({t,L})=>`<div class="tbr"><span class="tn">${emb(t)}${t}</span><span class="bar"><i style="width:${L.length*10}%"></i></span><span class="c">${L.length}명</span><span class="ap">${POS.every(p=>L.some(o=>o.pos===p.k))?"전 포지션":""}</span></div>`).join("");
- panel.innerHTML=`<div class="pin">
- <div class="lead"><b>포지션별 황금장갑 10자리, 후보 79명.</b> 시상식 전에 후보 기록을 미리 비교해 보세요. 수상자와 득표율은 발표 당일 이 게시물에 정리됩니다.</div>
- <div class="steps"><div class="st done"><i></i><b>10/17</b>후보 발표</div><div class="st done"><i></i><b>11/26</b>MVP·신인상</div><div class="st nx"><i></i><b>12/8</b>골든글러브</div></div>
- <div class="h3"><b>포지션별 주목할 후보</b><span>카드를 누르면 후보 전체 기록</span></div>
- <div class="pgrid">${pcs}</div>
+ panel.innerHTML=`<div class="pin home">
+ <div class="hfirst">
+  <div class="hh"><b>포지션별 주요 후보</b><span>칸을 누르면 후보 전체 기록</span></div>
+  <div class="board">${board}</div>
+  <button class="hvote" data-go="PICK"><span class="l1">${homeVoteTitle()}</span><span class="l2" id="hvsub">${homeVoteSub()}</span><i>›</i></button>
+  <div class="hmore">▼ 아래에 타이틀 홀더 · 구단별 후보 수</div>
+ </div>
  <div class="h3"><b>2026 타이틀 홀더</b><span>12개 부문 1위 전원 후보</span></div>
  <div class="kings">${kings}</div>
  <div class="h3"><b>구단별 후보 수</b><span>LG·삼성·KT 10명 최다</span></div>
  <div class="card tbars">${bars}</div>
+ <div class="h3"><b>시상식 일정</b><span>12월 8일(화) 발표</span></div>
+ <div class="steps"><div class="st done"><i></i><b>10/17</b>후보 발표</div><div class="st done"><i></i><b>11/26</b>MVP·신인상</div><div class="st nx"><i></i><b>12/8</b>골든글러브</div></div>
  ${REC_URL?`<a class="reclink" href="${REC_URL}" target="_blank" rel="noopener"><span>자세한 선수 기록은 <b>KBO 선수 기록실 2026</b>에서 확인해 주세요</span><i>›</i></a>`:""}
- <button class="vote" data-go="PICK" style="width:100%">누가 황금장갑을 낄까? <span>내 예측 라인업으로 투표하기 ›</span><small>10명을 골라 투표하고, 갤러들의 예측 결과와 발표 후 적중 개수를 확인해 보세요</small></button>
  </div>`;
+ if(typeof loadRes==="function"&&!RES)loadRes().then(()=>{const el=document.getElementById("hvsub");if(el&&tab==="HOME")el.innerHTML=homeVoteSub()});
+}
+function homeVoteTitle(){
+ if(!voteOpen())return hasWin()?"내 예측 적중 확인하기":"갤러 예측 결과 보기";
+ return voted?"내 예측 투표 확인 · 수정하기":"내 수상자 10명 골라 투표하기";
+}
+function homeVoteSub(){
+ const n=RES&&RES.total?`<b>${RES.total.toLocaleString()}명</b> 참여 · `:"";
+ return voteOpen()?`${n}12/7(월) 23:59 마감`:`${n}투표 마감`;
 }
 
 /* ---------- 탭: 포지션 ---------- */
@@ -646,7 +684,7 @@ panel.addEventListener("click",e=>{
  let x;
  if(tab==="PICK")return;
  if(x=e.target.closest("[data-go]"))return go(x.dataset.go);
- if(x=e.target.closest(".pc"))return go(tabOf(x.dataset.k),x.dataset.k);
+ if(x=e.target.closest(".pc,.bc"))return go(tabOf(x.dataset.k),x.dataset.k);
  if(x=e.target.closest(".kg"))return go(tabOf(x.dataset.k),x.dataset.k,x.dataset.n);
  if(x=e.target.closest("[data-sub]"))return go("IF",x.dataset.sub);
  if(x=e.target.closest(".seg")){full=x.dataset.f==="1";return renderTable()}
