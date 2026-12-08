@@ -366,7 +366,7 @@ td.nm .q{font-size:11px;color:var(--mute);font-weight:700}
 .winbar .k{font-size:11px;font-weight:900;background:var(--gold);color:#3b2a00;padding:1px 7px;border-radius:5px}
 .winbar b{display:inline-flex;align-items:center;gap:5px;font-size:15.5px}
 .winbar .nt{flex-basis:100%;font-size:12.5px;color:var(--gold-ink);font-weight:700}
-.spg{display:grid;grid-template-columns:repeat(2,1fr);gap:6px}
+.spg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
 .spg div{background:var(--card);border:1px solid var(--line);border-radius:9px;padding:7px 9px}
 .spg small{display:block;font-size:11px;font-weight:800;color:var(--gold-ink)}
 .spg b{display:flex;align-items:center;gap:4px;font-size:13.5px}
@@ -604,7 +604,7 @@ const POLL = {total:148,pos:{P:{"곽빈":143,"네일":2,"임찬규":1,"박세웅
 /* 적중 개수(0~10)별 인원 — 외야는 3명 각각 1개로 계산 */
 const DIST = {10:84,9:40,8:13,7:3,6:2,5:2,4:0,3:0,2:3,1:1,0:0};
 /* 특별상 */
-const SPECIAL = [["골든포토상","강민호","삼성"],["페어플레이상","정수빈","두산"]];
+const SPECIAL = [["올해의 감독상","이강철","KT"],["골든포토상","강민호","삼성"],["페어플레이상","정수빈","두산"]];
 /*GG-DATA-END*/
 
 /* ---------- 설정 ---------- */
@@ -671,7 +671,7 @@ function renderHome(){
  </div>
  <div class="h3"><b>2026 타이틀 홀더</b><span>12개 부문 1위 전원 후보</span></div>
  <div class="kings">${kings}</div>
- ${hasWin()?`<div class="h3"><b>특별상</b><span>12월 8일 시상식</span></div><div class="spg">${SPECIAL.map(s=>`<div><small>${s[0]}</small><b>${emb(s[2])}${s[1]}</b></div>`).join("")}</div>`:""}
+ ${hasWin()?`<div class="h3"><b>감독상 · 특별상</b><span>12월 8일 시상식</span></div><div class="spg">${SPECIAL.map(s=>`<div><small>${s[0]}</small><b>${emb(s[2])}${s[1]}</b></div>`).join("")}</div>`:""}
  <div class="h3"><b>구단별 후보 수</b><span>LG·삼성·KT 10명 최다</span></div>
  <div class="card tbars">${bars}</div>
  <div class="h3"><b>시상식 일정</b><span>12월 8일(화) 발표</span></div>
