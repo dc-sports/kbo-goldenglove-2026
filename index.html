@@ -162,6 +162,7 @@ td.nm .q{font-size:11px;color:var(--mute);font-weight:700}
 .b-d{background:#e9f1ff;color:#2457b3;border:1px solid #c9dafb}
 .b-m{background:var(--navy);color:var(--gold)}
 .b-r{background:#e8f7ee;color:#1d7a46;border:1px solid #bfe6cf}
+.b-g{background:var(--gold);color:#3b2a00;font-weight:900}
 
 /* 하단 고정 안내 */
 .ft{flex:none;background:var(--card);border-top:1px solid var(--line);padding:8px 14px;font-size:12px;color:var(--sub);display:flex;align-items:center;gap:10px}
@@ -256,6 +257,40 @@ td.nm .q{font-size:11px;color:var(--mute);font-weight:700}
 .ops .bt button{border:1px solid var(--navy);background:var(--navy);color:#fff;border-radius:999px;padding:4px 12px;font-size:12px;font-weight:800}
 @media (max-width:640px){.slot{min-width:70px;padding:3px 3px 4px}.slot .nm{font-size:12px}.pkr .st3{gap:6px}.pkr .st3 span{min-width:30px}.lineup-done ol{grid-template-columns:1fr 1fr}}
 
+/* 예측 결과 */
+.rclosed{background:var(--gold-bg);color:var(--gold-ink);border-radius:10px;padding:9px 12px;font-size:13px;font-weight:800;margin-bottom:10px}
+.rout{background:var(--navy-d);color:#fff;border-radius:12px;padding:12px 14px;margin-bottom:4px}
+.h4r{font-size:11.5px;letter-spacing:.5px;font-weight:900;color:var(--gold)}
+.rans{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 14px;margin:7px 0 10px;font-size:13.5px}
+@media (min-width:720px){.rans{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.rans li{display:flex;align-items:center;flex-wrap:wrap;gap:3px 8px;min-width:0}
+.rans li small{width:28px;flex:none;color:#c9cff0;font-weight:800;font-size:11.5px}
+.rans li b{display:inline-flex;align-items:center;gap:4px;white-space:nowrap}
+.rans li b .emb{background:#fff;border-radius:4px;padding:1px 2px;height:17px}
+.rans li:nth-child(7){grid-column:1/-1}
+.rchips{display:flex;gap:5px;flex-wrap:wrap;margin-top:6px}
+.rchips span{font-size:12px;font-weight:800;padding:2px 8px;border-radius:6px;background:rgba(255,255,255,.14)}
+.rchips span.hit{background:#3ddc84;color:#0d3b22}
+.rchips span.part{background:#f2d27a;color:#4a3500}
+.vst2{font-size:12.5px;color:#d4d9f5}.vst2 b{color:#fff}
+.rlocks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.rlk{background:var(--card);border:1px solid var(--line);border-left:3px solid #22a061;border-radius:9px;padding:6px 10px}
+.rlk small{display:block;font-size:11.5px;color:var(--sub);font-weight:800}
+.rlk b{font-size:16px;font-weight:900;font-variant-numeric:tabular-nums}
+.rlk span{font-size:12px;color:var(--sub);margin-left:4px;font-variant-numeric:tabular-nums}
+.rnote{font-size:12px;color:var(--sub);margin:7px 2px 0}
+.rdist{padding:10px 12px;display:grid;gap:5px}
+.rdr{display:grid;grid-template-columns:40px 1fr 104px;align-items:center;gap:8px;font-size:13px}
+.rdr .dk{font-weight:900;color:var(--navy)}
+.rdr .dt{height:13px;background:#eceef5;border-radius:7px;overflow:hidden}
+.rdr .dt i{display:block;height:100%;background:#9aa3d6;border-radius:7px}
+.rdr.best .dt i{background:#22a061}
+.rdr.me .dk:after{content:" 나";font-size:10px;color:var(--gold-ink)}
+.rdr.me .dt i{background:var(--gold)}
+.rdr .dv{text-align:right;font-size:12px;color:var(--sub);white-space:nowrap;font-variant-numeric:tabular-nums}
+.rdr .dv b{font-size:13px;color:var(--ink)}
+.ops .bt button#opsCopy{margin-left:auto}
+
 /* 갤러리 밖 차단 화면 */
 .gate{display:none;height:100%;min-height:300px;align-items:center;justify-content:center;padding:20px;background:var(--bg)}
 .blocked .app{display:none}
@@ -292,7 +327,7 @@ td.nm .q{font-size:11px;color:var(--mute);font-weight:700}
 .rp:last-child{border-bottom:0}
 .rp h5{font-size:13px;margin-bottom:5px;display:flex;justify-content:space-between}
 .rp h5 span{font-size:11px;color:var(--mute);font-weight:700}
-.rr{display:grid;grid-template-columns:86px 1fr 44px;align-items:center;gap:8px;font-size:12.5px;margin-top:3px}
+.rr{display:grid;grid-template-columns:118px 1fr 44px;align-items:center;gap:8px;font-size:12.5px;margin-top:3px}
 .rr .n{display:flex;align-items:center;gap:4px;font-weight:800;white-space:nowrap;overflow:hidden}
 .rr .bar{height:9px;background:#eef0f6;border-radius:5px;overflow:hidden}
 .rr .bar i{display:block;height:100%;background:#a9bde6;border-radius:5px}
@@ -324,6 +359,17 @@ td.nm .q{font-size:11px;color:var(--mute);font-weight:700}
 .hvote .l2 b{color:#fff}
 .hvote i{grid-row:1/3;grid-column:2;font-style:normal;font-size:22px;font-weight:900;color:var(--gold)}
 .hmore{text-align:center;font-size:11.5px;color:var(--mute);font-weight:700;margin-top:8px}
+.bc li.w .n{color:var(--gold-ink)}
+.bc li.w .n:after{content:"수상";font-size:10px;font-weight:900;background:var(--gold);color:#3b2a00;border-radius:4px;padding:0 4px;margin-left:4px}
+.fc.win{border-color:var(--gold);box-shadow:inset 0 0 0 1px var(--gold)}
+.winbar{margin-top:8px;display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;background:var(--gold-bg);border:1px solid #f0d48a;border-radius:10px;padding:9px 13px}
+.winbar .k{font-size:11px;font-weight:900;background:var(--gold);color:#3b2a00;padding:1px 7px;border-radius:5px}
+.winbar b{display:inline-flex;align-items:center;gap:5px;font-size:15.5px}
+.winbar .nt{flex-basis:100%;font-size:12.5px;color:var(--gold-ink);font-weight:700}
+.spg{display:grid;grid-template-columns:repeat(2,1fr);gap:6px}
+.spg div{background:var(--card);border:1px solid var(--line);border-radius:9px;padding:7px 9px}
+.spg small{display:block;font-size:11px;font-weight:800;color:var(--gold-ink)}
+.spg b{display:flex;align-items:center;gap:4px;font-size:13.5px}
 @media (max-width:719px){.bc:not([data-k="OF"]) li:nth-child(3){display:none}.bc li .v{font-size:11px}}
 @media (max-width:359px){.bc li .v{display:none}}
 @media (min-width:720px){.board{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.bc{padding:9px 11px 10px}.bc li{line-height:22px}}
@@ -548,7 +594,17 @@ const NOTBEST = {"G":1,"PA":1,"IP":0};
 function qual(r){const q=[];if(ipNum(r[8])>=144)q.push("규정이닝");if(r[4]>=10)q.push("10승");if(r[6]>=30)q.push("30세이브");if(r[7]>=30)q.push("30홀드");if(!q.length)q.push("타이틀");return q.join("·")}
 
 /* 수상자: 12/8 발표 후 입력하면 적중 채점·수상 표시가 켜짐. 예) {P:"곽빈", C:"허인서", ..., OF:["구자욱","레이예스","최원준"], DH:"강백호"} */
-const WINNERS = {};
+const WINNERS = {P:"곽빈",C:"허인서","1B":"오스틴","2B":"박민우","3B":"김도영",SS:"박성한",OF:["구자욱","레이예스","힐리어드"],DH:"강백호"};
+/* 수상 한 줄 메모 (포지션 탭 수상 배너) */
+const WINNOTE = {P:"데뷔 첫 골든글러브 · 4년 만의 국내 투수 수상",C:"36년 만에 포수 골든글러브·신인상 동시 수상","1B":"2년 만에 탈환 · 외국인 선수 역대 최다(3회) 수상 타이","3B":"득표율 97% · MVP에 이은 압도적 수상",SS:"생애 첫 골든글러브",OF:"구자욱 타격 2관왕 · FA 이적한 SSG 소속으로 수상 · 레이예스 외국인 최초 3년 연속 수상 · 힐리어드 첫 수상(타점왕)"};
+/* 시상식 당시 소속 (시즌 후 FA 이적: 시즌 기록은 원소속, 수상은 새 소속으로 호명) */
+const AWARD_TM = {"구자욱":"SSG"};
+/* 갤러 예측 최종 집계 (투표 서버, 12/7 23:59 마감 후 스냅샷) — 있으면 서버를 부르지 않음 */
+const POLL = {total:148,pos:{P:{"곽빈":143,"네일":2,"임찬규":1,"박세웅":1,"김재윤":1},C:{"허인서":139,"한승택":3,"조형우":2,"박동원":1,"김형준":1,"손성빈":1,"김건희":1},"1B":{"오스틴":142,"디아즈":3,"데이비슨":2,"김태연":1},"2B":{"박민우":135,"정준재":9,"류지혁":3,"이도윤":1},"3B":{"김도영":141,"노시환":6,"전병우":1},SS:{"박성한":138,"김주원":5,"박찬호":3,"전민재":1,"권혁빈":1},OF:{"레이예스":138,"구자욱":138,"힐리어드":125,"최원준":28,"에레디아":3,"박재현":2,"김호령":2,"나성범":2,"황성빈":1,"최지훈":1,"문현빈":1,"박해민":1,"김지찬":1,"김성윤":1},DH:{"강백호":115,"최형우":31,"김재환":2}}};
+/* 적중 개수(0~10)별 인원 — 외야는 3명 각각 1개로 계산 */
+const DIST = {10:84,9:40,8:13,7:3,6:2,5:2,4:0,3:0,2:3,1:1,0:0};
+/* 특별상 */
+const SPECIAL = [["골든포토상","강민호","삼성"],["페어플레이상","정수빈","두산"]];
 /*GG-DATA-END*/
 
 /* ---------- 설정 ---------- */
@@ -572,7 +628,8 @@ const bestOf=(k,c)=>{const L=ofPos(k).map(o=>val(o,c));return c[4]?Math.min(...L
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"]/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[m]));
 const emb=t=>`<img class="emb" src="data:image/webp;base64,${EMB[t]}" alt="${t}">`;
-const badges=n=>(BADGE[n]||[]).map(([c,t])=>`<span class="bdg b-${c}">${t}</span>`).join("");
+const isGG=n=>Object.keys(WINNERS).length>0&&Object.values(WINNERS).flat().includes(n);
+const badges=n=>(isGG(n)?`<span class="bdg b-g">골든글러브</span>`:"")+(BADGE[n]||[]).map(([c,t])=>`<span class="bdg b-${c}">${t}</span>`).join("");
 const panel=$("#panel");
 
 /* 프레임 안에서만 스크롤 (scrollIntoView는 바깥 게시글까지 움직이므로 쓰지 않음) */
@@ -601,32 +658,35 @@ const tabOf=k=>IF.includes(k)?"IF":k;
 
 /* ---------- 탭: 한눈에 ---------- */
 function renderHome(){
- const board=POS.map(p=>{const c=colsOf(p.k).find(c=>c[0]===FEATK[p.k][p.k==="P"?0:2]);
-  return `<button class="bc" data-k="${p.k}"><div class="bh"><b>${p.n}</b><small>후보 ${ofPos(p.k).length}${p.seat>1?` · ${p.seat}명 수상`:""}</small><i>›</i></div><ul>${p.feat.slice(0,3).map(n=>{const o=find(p.k,n);return `<li>${emb(o.tm)}<span class="n">${n}</span><span class="v">${c[1]} ${showv(o,c)}</span></li>`}).join("")}</ul></button>`}).join("");
+ const board=POS.map(p=>{const c=colsOf(p.k).find(c=>c[0]===FEATK[p.k][p.k==="P"?0:2]);const W=hasWin()?[].concat(WINNERS[p.k]||[]):[];
+  return `<button class="bc" data-k="${p.k}"><div class="bh"><b>${p.n}</b><small>후보 ${ofPos(p.k).length}${p.seat>1?` · ${p.seat}명 수상`:""}</small><i>›</i></div><ul>${[...W,...p.feat.filter(n=>!W.includes(n))].slice(0,3).map(n=>{const o=find(p.k,n);return `<li class="${W.includes(n)?"w":""}">${emb(W.includes(n)&&AWARD_TM[n]||o.tm)}<span class="n">${n}</span><span class="v">${c[1]} ${showv(o,c)}</span></li>`}).join("")}</ul></button>`}).join("");
  const kings=KINGS.map(k=>`<button class="kg" data-k="${k[4]}" data-n="${k[1].split("·")[0]}"><small>${k[0]}</small><b>${k[2].split("·").map(emb).join("")}${k[1]}</b><em>${k[3]}</em></button>`).join("");
  const bars=TEAMS.map(t=>({t,L:ALL.filter(o=>o.tm===t)})).sort((a,b)=>b.L.length-a.L.length).map(({t,L})=>`<div class="tbr"><span class="tn">${emb(t)}${t}</span><span class="bar"><i style="width:${L.length*10}%"></i></span><span class="c">${L.length}명</span><span class="ap">${POS.every(p=>L.some(o=>o.pos===p.k))?"전 포지션":""}</span></div>`).join("");
  panel.innerHTML=`<div class="pin home">
  <div class="hfirst">
-  <div class="hh"><b>포지션별 주요 후보</b><span>칸을 누르면 후보 전체 기록</span></div>
+  <div class="hh"><b>${hasWin()?"포지션별 수상자":"포지션별 주요 후보"}</b><span>칸을 누르면 후보 전체 기록</span></div>
   <div class="board">${board}</div>
   <button class="hvote" data-go="PICK"><span class="l1">${homeVoteTitle()}</span><span class="l2" id="hvsub">${homeVoteSub()}</span><i>›</i></button>
-  <div class="hmore">▼ 아래에 타이틀 홀더 · 구단별 후보 수</div>
+  <div class="hmore">▼ 아래에 타이틀 홀더${hasWin()?" · 특별상":""} · 구단별 후보 수</div>
  </div>
  <div class="h3"><b>2026 타이틀 홀더</b><span>12개 부문 1위 전원 후보</span></div>
  <div class="kings">${kings}</div>
+ ${hasWin()?`<div class="h3"><b>특별상</b><span>12월 8일 시상식</span></div><div class="spg">${SPECIAL.map(s=>`<div><small>${s[0]}</small><b>${emb(s[2])}${s[1]}</b></div>`).join("")}</div>`:""}
  <div class="h3"><b>구단별 후보 수</b><span>LG·삼성·KT 10명 최다</span></div>
  <div class="card tbars">${bars}</div>
  <div class="h3"><b>시상식 일정</b><span>12월 8일(화) 발표</span></div>
- <div class="steps"><div class="st done"><i></i><b>10/17</b>후보 발표</div><div class="st done"><i></i><b>11/26</b>MVP·신인상</div><div class="st nx"><i></i><b>12/8</b>골든글러브</div></div>
+ <div class="steps"><div class="st done"><i></i><b>10/17</b>후보 발표</div><div class="st done"><i></i><b>11/26</b>MVP·신인상</div><div class="st ${hasWin()?"done":"nx"}"><i></i><b>12/8</b>골든글러브</div></div>
  ${REC_URL?`<a class="reclink" href="${REC_URL}" target="_blank" rel="noopener"><span>자세한 선수 기록은 <b>KBO 선수 기록실 2026</b>에서 확인해 주세요</span><i>›</i></a>`:""}
  </div>`;
  if(typeof loadRes==="function"&&!RES)loadRes().then(()=>{const el=document.getElementById("hvsub");if(el&&tab==="HOME")el.innerHTML=homeVoteSub()});
 }
 function homeVoteTitle(){
+ if(isFinal())return `갤러 ${POLL.total}명의 예측, 결과는?`;
  if(!voteOpen())return hasWin()?"내 예측 적중 확인하기":"갤러 예측 결과 보기";
  return voted?"내 예측 투표 확인 · 수정하기":"내 수상자 10명 골라 투표하기";
 }
 function homeVoteSub(){
+ if(isFinal())return `10개 모두 맞힌 갤러 <b>${DIST[10]}명</b> · ${myLine()?"내 적중 개수도 확인해 보세요":"포지션별 적중률 정리"}`;
  const n=RES&&RES.total?`<b>${RES.total.toLocaleString()}명</b> 참여 · `:"";
  return voteOpen()?`${n}12/7(월) 23:59 마감`:`${n}투표 마감`;
 }
@@ -635,11 +695,12 @@ function homeVoteSub(){
 function renderPos(){
  const p=posObj(pos),cols=colsOf(pos),ks=FEATK[pos];
  const sub=tab==="IF"?`<div class="chips">${IF.map(k=>`<button class="chip" data-sub="${k}" aria-pressed="${k===pos}"><span class="l">${posObj(k).n}</span><span class="s">${SHORT[k]}</span><small>${ofPos(k).length}</small></button>`).join("")}</div>`:`<div class="chips"><span class="chip" aria-pressed="true" style="cursor:default">${p.n}<small>${ofPos(pos).length}</small></span></div>`;
- const feats=p.feat.map(n=>{const o=find(pos,n);return `<button class="fc" data-n="${esc(n)}"><div class="t">${emb(o.tm)}${n}</div><div class="bd">${badges(n)}</div><div class="ks">${ks.map(k=>{const c=cols.find(c=>c[0]===k);return `<div><small>${c[1]}</small><b class="${val(o,c)===bestOf(pos,c)?"best":""}">${showv(o,c)}</b></div>`}).join("")}</div></button>`}).join("");
+ const feats=p.feat.map(n=>{const o=find(pos,n);return `<button class="fc ${isGG(n)?"win":""}" data-n="${esc(n)}"><div class="t">${emb(o.tm)}${n}</div><div class="bd">${badges(n)}</div><div class="ks">${ks.map(k=>{const c=cols.find(c=>c[0]===k);return `<div><small>${c[1]}</small><b class="${val(o,c)===bestOf(pos,c)?"best":""}">${showv(o,c)}</b></div>`}).join("")}</div></button>`}).join("");
  panel.innerHTML=`<div class="subbar">${sub}<div class="r"><button class="seg" data-f="0">주요<span class="l"> 기록</span></button><button class="seg" data-f="1">전체<span class="l"> 기록</span></button></div></div>
  <div class="pin">
  <div class="ptitle"><b>${p.n}</b><span>후보 ${ofPos(pos).length}명 · 수상 ${p.seat}명</span></div>
  <div class="crit">후보 기준 · ${p.crit}</div>
+ ${hasWin()?`<div class="winbar"><span class="k">수상</span>${[].concat(WINNERS[pos]||[]).map(n=>{const o=find(pos,n);return `<b>${o?emb(AWARD_TM[n]||o.tm):""}${n}</b>`}).join("")}${WINNOTE[pos]?`<span class="nt">${WINNOTE[pos]}</span>`:""}</div>`:""}
  <ul class="card pts">${p.pts.map(x=>`<li>${x}</li>`).join("")}</ul>
  <div class="h3"><b>주목할 후보</b><span>언론 보도에서 주로 거론된 후보</span></div>
  <div class="feats">${feats}</div>
@@ -659,7 +720,7 @@ function renderTable(){
  let L=ofPos(pos);
  if(sortK){const c=all.find(c=>c[0]===sortK);L=[...L].sort((a,b)=>sortAsc?val(a,c)-val(b,c):val(b,c)-val(a,c))}
  $("#tbl thead").innerHTML=`<tr><th class="l" style="cursor:default"></th><th class="l" style="cursor:default">선수</th>${cols.map(c=>`<th data-k="${c[0]}" class="${hide(c)} ${sortK===c[0]?"on"+(sortAsc?" asc":""):""}">${c[1]}</th>`).join("")}</tr>`;
- $("#tbl tbody").innerHTML=L.map((o,i)=>{const on=cmp.includes(o.n);return `<tr data-n="${esc(o.n)}" class="${on?"sel":""}"><td class="rk">${i+1}</td><td class="l nm"><div class="r1"><span class="ck ${on?"on":""}"></span>${emb(o.tm)}<b>${o.n}</b><span class="tt">${o.tm}</span></div><div class="bds">${badges(o.n)}${pos==="P"&&o.q!=="규정이닝"?`<span class="q">${o.q}</span>`:""}</div></td>${cols.map(c=>{const v=val(o,c);const b=!["G","PA","IP"].includes(c[0])&&v===bestOf(pos,c);return `<td class="${hide(c)} ${b?"best":""}">${showv(o,c)}</td>`}).join("")}</tr>`}).join("");
+ $("#tbl tbody").innerHTML=L.map((o,i)=>{const on=cmp.includes(o.n);return `<tr data-n="${esc(o.n)}" class="${on?"sel":""}"><td class="rk">${i+1}</td><td class="l nm"><div class="r1"><span class="ck ${on?"on":""}"></span>${emb(o.tm)}<b>${o.n}</b><span class="tt">${o.tm}${AWARD_TM[o.n]?`→${AWARD_TM[o.n]}`:""}</span></div><div class="bds">${badges(o.n)}${pos==="P"&&o.q!=="규정이닝"?`<span class="q">${o.q}</span>`:""}</div></td>${cols.map(c=>{const v=val(o,c);const b=!["G","PA","IP"].includes(c[0])&&v===bestOf(pos,c);return `<td class="${hide(c)} ${b?"best":""}">${showv(o,c)}</td>`}).join("")}</tr>`}).join("");
 }
 function renderCmp(){
  const box=$("#cmpbox");if(!box)return;
@@ -720,6 +781,7 @@ let RES=null,resAt=0,showRes=false,tsToken="",tsId=null,voteBusy=false,voteMsg="
 const lineupObj=()=>({P:pick.P,C:pick.C,"1B":pick["1B"],"2B":pick["2B"],"3B":pick["3B"],SS:pick.SS,OF:[pick.OF0,pick.OF1,pick.OF2],DH:pick.DH});
 const sameAsVoted=()=>voted&&JSON.stringify(voted.l)===JSON.stringify(lineupObj());
 async function loadRes(force){
+ if(typeof POLL!=="undefined"&&POLL&&!voteOpen()){RES=POLL;resAt=Date.now();return}
  if(!force&&RES&&Date.now()-resAt<60000)return;
  try{const r=await fetch(VOTE_API+"/results",force?{cache:"no-store"}:{});if(r.ok){RES=await r.json();resAt=Date.now()}}catch(e){}
 }
@@ -761,13 +823,51 @@ function results(){
  if(!RES)return `<div class="lock">예측 현황을 불러오는 중이에요...</div>`;
  if(!RES.total)return `<div class="lock">아직 투표가 없어요. 첫 번째로 예측을 남겨 보세요!</div>`;
  if(!voted&&!showRes&&voteOpen()&&!hasWin())return `<div class="lock">투표하면 다른 갤러들의 예측을 볼 수 있어요.<br><button id="peek">투표 없이 결과 먼저 보기</button></div>`;
- const mine=k=>k==="OF"?[pick.OF0,pick.OF1,pick.OF2]:[pick[k]];
+ const ML=typeof isFinal==="function"&&isFinal()?myLine():null;
+ const mine=k=>ML?[].concat(ML.l[k]||[]):k==="OF"?[pick.OF0,pick.OF1,pick.OF2]:[pick[k]];
  return `<div class="rtot"><span>참여 <b>${RES.total.toLocaleString()}</b>명</span><span>금색 막대는 내 선택 · 외야는 3명 선택 기준</span></div>`+POS.map(p=>{const V=RES.pos[p.k]||{};
   const top=Object.entries(V).sort((a,b)=>b[1]-a[1]).slice(0,p.k==="OF"?5:3);
   return `<div class="rp"><h5>${p.n}<span>${p.seat>1?"수상 3명":"수상 1명"}</span></h5>${top.map(([n,v])=>{const o=find(p.k,n);if(!o)return "";const pct=Math.round(v/RES.total*1000)/10;return `<div class="rr ${mine(p.k).includes(n)?"me":""} ${isWin(p.k,n)?"win":""}"><span class="n">${emb(o.tm)}${n}</span><span class="bar"><i style="width:${pct}%"></i></span><span class="p">${pct}%</span></div>`}).join("")}</div>`}).join("");
 }
 
+/* ---------- 예측 결과 (마감 + 수상자 발표 후) ---------- */
+const isFinal=()=>hasWin()&&!voteOpen()&&typeof POLL!=="undefined";
+const pctT=v=>Math.round(v/POLL.total*1000)/10;
+const winList=k=>[].concat(WINNERS[k]||[]);
+const tmOf=(k,n)=>AWARD_TM[n]||(find(k,n)||{}).tm;
+/* 이 기기의 예측: 투표한 라인업 우선, 없으면 저장된 10명 라인업 */
+function myLine(){if(voted&&voted.l&&voted.l.P)return {l:voted.l,v:true};if(filled()===10)return {l:lineupObj(),v:false};return null}
+const myHits=l=>POS.map(p=>p.k==="OF"?(l.OF||[]).filter(n=>winList("OF").includes(n)).length:(l[p.k]===WINNERS[p.k]?1:0));
+function fieldOf(l,mark){return `<div class="field">${FIELD_SVG}${SLOTS.map(([id,lb,x,y])=>{const k=slotPos(id),nm=k==="OF"?(l.OF||[])[+id[2]]:l[k],o=nm&&find(k,nm);
+ const st=mark&&nm?(isWin(k,nm)?"hit":"miss"):"";
+ return `<div class="slot ${st}" style="left:${x}%;top:${y}%">${st?`<span class="mk">${st==="hit"?"✓":"✗"}</span>`:""}<small>${lb}</small><span class="nm">${o?emb(mark?o.tm:tmOf(k,nm))+nm:"-"}</span></div>`}).join("")}</div>`}
+function renderResult(){
+ const M=myLine(),W={};POS.forEach(p=>W[p.k]=p.k==="OF"?winList("OF"):WINNERS[p.k]);
+ let my="";
+ if(M){const h=myHits(M.l),n=h.reduce((a,b)=>a+b,0);
+  my=`<div class="h4r">${M.v?"내 예측":"이 기기에 저장된 라인업 (투표 기록 없음)"} · ${n}/10 적중${M.v?` · 나와 같은 ${n}개 적중 ${DIST[n]||0}명`:""}</div>
+  <div class="rchips">${POS.map((p,i)=>p.k==="OF"?`<span class="${h[i]===3?"hit":h[i]?"part":""}">외야 ${h[i]}/3</span>`:`<span class="${h[i]?"hit":""}">${SHORTP[p.k]} ${h[i]?"적중":"×"}</span>`).join("")}</div>`}
+ else my=`<div class="vst2"><b>이 기기에서 투표한 기록이 없어요.</b> 투표한 기기에서 열면 내 적중 개수가 보여요.</div>`;
+ const ans=`<div class="rout"><div class="h4r">정답 · 2026 골든글러브 수상자</div><ol class="rans">${POS.map(p=>`<li><small>${SHORTP[p.k]}</small>${winList(p.k).map(n=>`<b>${emb(tmOf(p.k,n))}${n}</b>`).join("")}</li>`).join("")}</ol>${my}</div>`;
+ const locks=POS.flatMap(p=>winList(p.k).map(n=>{const v=(POLL.pos[p.k]||{})[n]||0;return `<div class="rlk"><small>${SHORTP[p.k]} · ${n}</small><b>${pctT(v)}%</b><span>${v}명</span></div>`})).join("");
+ const dm=Math.max(...Object.values(DIST)),me=M&&M.v?myHits(M.l).reduce((a,b)=>a+b,0):-1;
+ const dist=[10,9,8,7,6,5,4,3,2,1,0].map(k=>`<div class="rdr ${k===10?"best":""} ${k===me?"me":""}"><span class="dk">${k}개</span><span class="dt"><i style="width:${DIST[k]?Math.max(3,DIST[k]/dm*100):0}%"></i></span><span class="dv"><b>${DIST[k]||0}</b>명 · ${pctT(DIST[k]||0)}%</span></div>`).join("");
+ const nine=DIST[10]+DIST[9];
+ panel.innerHTML=`<div class="pin">${OPS?opsPanel():""}
+ <div class="rclosed">예측 투표는 12/7(월) 23:59에 마감됐어요. 참여해 주신 ${POLL.total}명 모두 감사합니다!</div>
+ ${ans}
+ <div class="pkwrap"><div><div class="h3"><b>${M?"내 예측 라인업":"수상자 라인업"}</b><span>${M?"✓ 수상 · ✗ 빗나감":"12월 8일 시상식"}</span></div>${M?fieldOf(M.l,true):fieldOf(W,false)}</div>
+ <div class="side"><div class="h3"><b>한눈에 보는 적중률</b><span>수상자를 고른 비율</span></div><div class="rlocks">${locks}</div>
+ <p class="rnote">10개 자리 모두 갤러 예측 1위가 실제 수상자였어요. 가장 갈린 자리는 지명타자(최형우 ${pctT(POLL.pos.DH["최형우"])}%)와 외야 세 번째 자리(최원준 ${pctT(POLL.pos.OF["최원준"])}%)예요.</p></div></div>
+ <div class="h3"><b>적중 개수별 인원</b><span>외야는 3명 각각 1개로 계산</span></div>
+ <div class="card rdist">${dist}</div>
+ <p class="rnote">10개를 모두 맞힌 갤러가 ${DIST[10]}명(${pctT(DIST[10])}%), 9개 이상 맞힌 갤러가 ${nine}명(${pctT(nine)}%)이에요.</p>
+ <div class="h3"><b>포지션별 갤러 예측</b><span>최종 집계</span></div>
+ <div class="card res">${results()}</div>
+ </div>`;
+}
 function renderPick(){
+ if(isFinal()){if(!RES)loadRes();return renderResult()}
  if(cur===null&&filled()<10)cur=nextEmpty();
  const n=filled(),won=hasWin();
  let score="";
@@ -827,13 +927,25 @@ panel.addEventListener("click",async e=>{
  if(x=e.target.closest("#peek")){showRes=true;renderPick();return}
  if(x=e.target.closest("#cpy")){const ok=await copyText(lineText());toast(ok?"복사했어요 · 댓글에 붙여 넣어 주세요":"위 텍스트를 길게 눌러 복사해 주세요");return}
  if(x=e.target.closest("#opsWin")){opsWin();return}
+ if(x=e.target.closest("#opsCopy")){const ok=await copyText($("#opsNote").value).catch(()=>false);toast(ok?"복사했어요":"텍스트를 직접 선택해 복사해 주세요");return}
 });
 
 /* 필드 그림 */
 const FIELD_SVG=`<svg viewBox="0 0 100 86" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="gr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a6447"/><stop offset="1" stop-color="#357a57"/></linearGradient></defs><rect width="100" height="86" fill="url(#gr)"/><path d="M50,82 L1,33 Q50,-14 99,33 Z" fill="#3b8460" opacity=".55"/><path d="M50,82 L1,33 M50,82 L99,33" stroke="#e9f3ec" stroke-width=".5" opacity=".8"/><path d="M50,84 L75,59 L50,34 L25,59 Z" fill="#b98b5c" opacity=".9"/><path d="M50,76 L67,59 L50,42 L33,59 Z" fill="#3b8460"/><circle cx="50" cy="59" r="3.2" fill="#b98b5c"/><rect x="48.6" y="80.4" width="2.8" height="2.8" fill="#fff" transform="rotate(45 50 81.8)"/><rect x="66" y="57.6" width="2.4" height="2.4" fill="#fff" transform="rotate(45 67.2 58.8)"/><rect x="48.8" y="40.8" width="2.4" height="2.4" fill="#fff" transform="rotate(45 50 42)"/><rect x="31.6" y="57.6" width="2.4" height="2.4" fill="#fff" transform="rotate(45 32.8 58.8)"/></svg>`;
 
 /* ---------- 운영용(?ops): 수상자 입력 → 데이터 코드 생성 ---------- */
+function noticeText(){
+ const L=["[2026 골든글러브] 수상자 + 갤러 예측 결과","",
+ "■ 수상자: "+POS.map(p=>SHORTP[p.k]+" "+winList(p.k).map(n=>n+"("+tmOf(p.k,n)+")").join("·")).join(" / "),
+ "■ 특별상: "+SPECIAL.map(s=>s[0]+" "+s[1]+"("+s[2]+")").join(" · "),"",
+ "■ 갤러 예측 "+POLL.total+"명 참여 · 10개 자리 모두 갤러 예측 1위가 실제 수상",
+ "  포지션별 적중률: "+POS.flatMap(p=>winList(p.k).map(n=>(p.k==="OF"?n:SHORTP[p.k])+" "+pctT((POLL.pos[p.k]||{})[n]||0)+"%")).join(" · "),
+ "  적중 개수별: "+[10,9,8,7,6,5,4,3,2,1,0].filter(k=>DIST[k]).map(k=>k+"개 "+DIST[k]+"명").join(" · "),
+ "  투표한 기기에서 위 화면 [예측 결과] 탭을 열면 내 적중 개수를 볼 수 있어요."];
+ return L.join("\n");
+}
 function opsPanel(){
+ if(isFinal())return `<div class="ops"><h4>운영용 · 게시글 본문 텍스트</h4><textarea id="opsNote" readonly>${esc(noticeText())}</textarea><div class="bt"><button id="opsCopy">복사</button></div></div>`;
  return `<div class="ops"><h4>운영용 · 수상자 입력 (12/8 발표 후)</h4><div>아래 필드에서 실제 수상자 10명으로 라인업을 채운 뒤 버튼을 누르고, 생성된 줄로 파일의 <b>/*GG-DATA-START*/</b> 구간 WINNERS 줄을 바꿔 주세요. 이용자 화면에 적중 채점이 켜집니다.</div>
  <div class="bt"><button id="opsWin">지금 라인업을 수상자로 → WINNERS 코드 생성</button></div>
  <textarea id="opsOut" readonly placeholder="여기에 코드가 생성됩니다"></textarea></div>`;
@@ -841,6 +953,13 @@ function opsPanel(){
 function opsWin(){const W={};["P","C","1B","2B","3B","SS","DH"].forEach(k=>{if(pick[k])W[k]=pick[k]});W.OF=["OF0","OF1","OF2"].map(s=>pick[s]).filter(Boolean);
  $("#opsOut").value="const WINNERS = "+JSON.stringify(W)+";"}
 
+if(hasWin()){
+ document.title="2026 골든글러브 수상자";
+ if(!voteOpen()){const pt=document.querySelector('.tab[data-v="PICK"]');if(pt)pt.textContent="예측 결과"}
+ const h=document.querySelector(".t1 h1");if(h&&h.lastChild&&h.lastChild.nodeType===3)h.lastChild.textContent=" 수상자";
+ const nx=document.querySelector(".next");if(nx){nx.querySelector(".k").textContent="발표 완료";nx.querySelector(".m").innerHTML="<b>12월 8일(화)</b> · 수상자 10명 발표";nx.querySelector(".cd").textContent=""}
+ const m=document.querySelector(".ft .msg");if(m)m.innerHTML="<b>2026 골든글러브 결과</b> · 예측 투표에 참여해 주셔서 감사합니다";
+}
 if(window.__DC_OK)go("HOME");
 </script>
 </body>
